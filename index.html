@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Donatella Donuts &amp; More | Santa Cruz de la Sierra</title>
+  <meta name="description" content="Donas altamente adictivas en Santa Cruz, Bolivia. Cajas, promos de martes y jueves y pedidos para eventos." />
+  <meta name="theme-color" content="#5b2a86" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23ff4fb4' stroke-width='9'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip" href="#pedido">Ir al pedido</a>
+  <header class="top">
+    <a href="#inicio" class="logo" aria-label="Donatella, inicio">D<i aria-hidden="true"></i>NA<br />TELLA<small>donuts &amp; more</small></a>
+    <nav aria-label="Principal">
+      <a href="#promos">Promos</a><a href="#sabores">Sabores</a><a href="#eventos">Eventos</a><a href="#sucursales">Sucursales</a>
+    </nav>
+    <a class="btn btn-light" href="#pedido">Pedir ahora</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-roledescription="carrusel" aria-label="Sabores">
+      <div class="hero-word" aria-hidden="true"></div>
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="stage-slot"><img class="fallback" alt="" hidden /></div>
+      <div class="hero-copy" aria-live="polite">
+        <h1 id="f-name"></h1>
+        <p class="hero-line" id="f-line"></p>
+        <p class="hero-text" id="f-text"></p>
+        <ul class="tags" id="f-tags"></ul>
+        <p class="from">Donas desde <strong>7 Bs</strong></p>
+      </div>
+      <aside class="builder" aria-label="Arma tu caja">
+        <h2>Arma tu caja</h2>
+        <p id="box-status">Toca para sumar el sabor que ves.</p>
+        <div class="slots" id="box-slots"></div>
+        <button class="btn btn-solid" id="box-add" type="button">Sumar a mi caja</button>
+        <button class="btn btn-ghost" id="box-go" type="button">Continuar pedido</button>
+      </aside>
+      <div class="picker">
+        <button type="button" class="arrow" id="prev" aria-label="Sabor anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <div class="dots" id="dots" role="tablist" aria-label="Elegir sabor"></div>
+        <button type="button" class="arrow" id="next" aria-label="Sabor siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"></div></div>
+
+    <section class="promos" id="promos">
+      <h2 class="title">Martes de caja.<br />Jueves de trica.</h2>
+      <p class="lead">Las dos excusas semanales para llegar a la casa con una caja rosada.</p>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="flavors" id="sabores">
+      <div class="flavors-pin">
+        <h2 class="title">Altamente adictivas<br />e irresistibles</h2>
+        <div class="rail" id="rail"></div>
+      </div>
+    </section>
+
+    <section class="reels" aria-label="Donatella en video">
+      <h2 class="title">Así se vive Donatella</h2>
+      <div class="reel-row">
+        <figure><video muted loop playsinline preload="none" poster="/video/caja.jpg" src="/video/caja.mp4"></video><figcaption>Promo de caja</figcaption></figure>
+        <figure><video muted loop playsinline preload="none" poster="/video/palmas.jpg" src="/video/palmas.mp4"></video><figcaption>Sucursal Las Palmas</figcaption></figure>
+        <figure><video muted loop playsinline preload="none" poster="/video/amistad.jpg" src="/video/amistad.mp4"></video><figcaption>Para regalar a tus amigos</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="events" id="eventos">
+      <div class="events-media"><img src="/img/chocolate-derretido.webp" alt="Dona rellena bañada en chocolate derretido" loading="lazy" /></div>
+      <div class="events-copy">
+        <h2 class="title">Tu evento,<br />con donas</h2>
+        <p>Cumpleaños, oficina, bautizos, bodas. Dinos cuántos son y la fecha, y preparamos la mesa dulce.</p>
+        <button class="btn btn-light" type="button" data-order="evento">Cotizar mi evento</button>
+      </div>
+    </section>
+
+    <section class="branches" id="sucursales">
+      <div>
+        <h2 class="title">Hay una Donatella cerca</h2>
+        <ul id="branch-list"></ul>
+      </div>
+      <img src="/img/letrero.webp" alt="Letrero redondo rosado de Donatella Donuts and More" loading="lazy" />
+    </section>
+
+    <section class="order" id="pedido">
+      <div class="order-head">
+        <h2 class="title">Pide en<br />un minuto</h2>
+        <p>Eliges aquí y el mensaje sale listo. La tienda confirma tu pedido y el pago por chat.</p>
+      </div>
+      <form id="funnel" novalidate>
+        <div class="progress" aria-hidden="true"><span></span></div>
+        <fieldset data-step="0">
+          <legend>¿Qué te llevas?</legend>
+          <div class="choices" id="product-choices"></div>
+          <label class="qty">Cantidad <input type="number" name="qty" min="1" max="50" value="1" inputmode="numeric" /></label>
+        </fieldset>
+        <fieldset data-step="1" hidden>
+          <legend>¿Qué sabores te gustan?</legend>
+          <div class="chips" id="flavor-chips"></div>
+          <label>Algo más que debamos saber <textarea name="note" rows="2" maxlength="240" placeholder="Sin coco, con velita, etc."></textarea></label>
+        </fieldset>
+        <fieldset data-step="2" hidden>
+          <legend>¿Dónde y cuándo?</legend>
+          <label>Sucursal <select name="branch"></select></label>
+          <div class="row">
+            <label>Fecha <input type="date" name="date" /></label>
+            <label>Hora <input type="time" name="time" /></label>
+          </div>
+        </fieldset>
+        <fieldset data-step="3" hidden>
+          <legend>¿A nombre de quién?</legend>
+          <label>Tu nombre <input name="name" autocomplete="name" maxlength="60" /></label>
+          <pre id="preview"></pre>
+        </fieldset>
+        <p class="error" id="form-error" role="alert"></p>
+        <div class="form-nav">
+          <button type="button" class="btn btn-ghost" id="back">Atrás</button>
+          <button type="submit" class="btn btn-solid" id="forward">Siguiente</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p class="footer-mark" aria-hidden="true">DONATELLA</p>
+    <div class="footer-row">
+      <p>Donatella Donuts &amp; More<br />Santa Cruz de la Sierra, Bolivia</p>
+      <a href="https://www.instagram.com/donatella.bolivia/" rel="noopener" target="_blank">@donatella.bolivia</a>
+      <a href="#inicio">Volver arriba</a>
+    </div>
+  </footer>
+
+  <button class="chat-fab" id="chat-open" type="button" aria-controls="chat" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg><span>Pregúntale a Tella</span>
+  </button>
+  <section class="chat" id="chat" role="dialog" aria-label="Tella, recepcionista virtual" hidden data-lenis-prevent>
+    <header><div><strong>Tella</strong><span>Recepcionista virtual de Donatella</span></div><button type="button" id="chat-close" aria-label="Cerrar">&times;</button></header>
+    <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    <div class="chat-quick" id="chat-quick"></div>
+    <form id="chat-form"><input id="chat-input" aria-label="Tu mensaje" placeholder="Escribe tu consulta" maxlength="400" autocomplete="off" /><button type="submit" class="btn btn-solid">Enviar</button></form>
+  </section>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
