@@ -8,4 +8,4 @@ la-caja 5/7, feria 6/5, ruleta 5/5, torre 5.5/6, revista 6.5/5, neon 4/4, fabric
 
 ## Round 2
 Changes: donut photos cut out of their backgrounds; clipped headlines fitted; chat opens with flavours and prices; neon got a donut; fabrica shaded and vertical on phones; torre text given its own ground on phones.
-Scores: see below. Motion not judged. Real devices not tested.
+Blind critic scores: la-caja 4.5, feria 6, ruleta 5.5, torre 5.5, revista 6.5, neon 4.5, fabrica 3, el-chat 2.5, mesa 4, letras 4.5. None meets the references. Scores are from a different critic than round 1, so small differences are noise. After scoring: mesa slots and la-caja closed lid fixed, not re-scored. Motion not judged. Real devices not tested.
