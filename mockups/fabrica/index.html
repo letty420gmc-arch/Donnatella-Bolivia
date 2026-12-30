@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#8fe3ea">
+<title>La fábrica | Donatella, concepto</title>
+<style>
+body{background:#8fe3ea;color:#2a0b3f}
+.line{height:100svh;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:center}
+.line h1{position:absolute;top:8svh;left:5vw;right:5vw;font-size:clamp(2.8rem,8vw,7rem)}
+.track{display:flex;width:max-content;align-items:flex-end;padding-left:18vw;margin-top:12svh}
+.st{width:min(80vw,460px);display:grid;justify-items:center;gap:1rem;text-align:center;padding:0 1rem}
+.st svg{width:min(62vw,340px)}
+.st h2{font-size:2.6rem}.st p{max-width:30ch;min-height:4.5em}
+.belt{height:46px;background:repeating-linear-gradient(90deg,#2a0b3f 0 34px,#46206a 34px 68px);border-block:8px solid #c3137e}
+.pack{background:#fff;padding:5rem 5vw 7rem;display:grid;gap:2rem;justify-items:center;text-align:center}
+.pack h2{font-size:clamp(3rem,8vw,6rem)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;width:100%}
+.row button{border:4px solid #2a0b3f;border-radius:26px;background:#fff3c4;padding:1.4rem;font:400 1.6rem var(--d);color:inherit;cursor:pointer;box-shadow:0 8px 0 #2a0b3f}
+.row b{display:block;font:400 3rem var(--d);color:#c3137e}
+.links{justify-content:center}
+.st svg{filter:drop-shadow(0 16px 10px #2a0b3f55)}
+@media(max-width:700px){.line{height:auto;padding:4rem 0 1rem;overflow:visible}.line h1{position:static;padding:0 5vw}.track{flex-direction:column;width:100%;padding:0;margin:2rem 0;gap:3rem;align-items:center}.st{width:100%}}
+</style>
+</head>
+<body>
+
+<main>
+<section class="line"><h1>De la masa a tu caja</h1><div class="track" id="track"></div><div class="belt" id="belt"></div></section>
+<section class="pack"><h2>Empaquetado</h2><div class="row" id="row"></div><div class="links" id="links"></div></section>
+</main>
+<script type="module">
+import {$,$$,gsap,ScrollTrigger,promos,branchLinks,DAY_NAMES,reduced} from '../kit.js';
+const ring=(r)=>`M100 ${100-r}a${r} ${r} 0 1 1 0 ${2*r}a${r} ${r} 0 1 1 0 ${-2*r}Z`;
+const donut=(dough,ice,extra='')=>`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="sh" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a1e00" stop-opacity=".5"/></radialGradient></defs><path fill-rule="evenodd" fill="${dough}" d="${ring(86)}${ring(26)}"/><path fill-rule="evenodd" fill="url(#sh)" d="${ring(86)}${ring(26)}"/>${ice?`<path fill-rule="evenodd" fill="${ice}" d="M100 24c22-4 30 10 48 18s30 22 28 42 8 34-8 46-14 36-38 38-24 14-44 4-40 0-48-24-24-30-12-54-4-36 20-48 30-18 54-22Z${ring(32)}"/><path d="M52 62q14-22 40-24" stroke="#fff8" stroke-width="8" fill="none" stroke-linecap="round"/>`:''}${extra}</svg>`;
+const sprinkles=Array.from({length:34},(_,i)=>{const a=i*2.4,r=40+(i*13)%30;return `<rect x="${100+Math.cos(a)*r-6}" y="${100+Math.sin(a)*r-2}" width="13" height="5" rx="2.5" fill="${['#ffd21f','#2ec5ff','#fff','#7ce04f','#ff7a1a'][i%5]}" transform="rotate(${i*47} ${100+Math.cos(a)*r} ${100+Math.sin(a)*r})"/>`;}).join('');
+const steps=[['La masa','Todo empieza redondo.',donut('#f4d79a')],['El dorado','Hasta que queda con ese color que se antoja.',donut('#d9862c')],['El baño','Chocolate, glaseado blanco o rosado.',donut('#d9862c','#ff4fb4')],['Las chispas','La parte que todos miran primero.',donut('#d9862c','#ff4fb4',sprinkles)],['A la caja','Seis por caja, y a disfrutar.','<img src="/img/caja-clasica.webp" alt="Caja de seis donas" style="width:min(62vw,340px);border-radius:24px">']];
+$('#track').innerHTML=steps.map(([t,p,g])=>`<div class="st"><h2>${t}</h2><p>${p}</p>${g}</div>`).join('');
+$('#row').innerHTML=promos().map(p=>`<button data-order="${p.id}">${p.name}<b>${p.price} Bs</b>los ${DAY_NAMES[p.day]}</button>`).join('');
+$('#links').innerHTML=branchLinks();
+const dist=()=>$('#track').scrollWidth-innerWidth*.8;
+if(!reduced&&innerWidth>700){const tl=gsap.timeline({scrollTrigger:{trigger:'.line',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.5,invalidateOnRefresh:true}});
+ tl.to('#track',{x:()=>-dist(),ease:'none'},0).to('#belt',{backgroundPositionX:-1360,ease:'none'},0).to('.st svg',{rotate:360,ease:'none'},0);}
+else if(innerWidth>700){$('.line').style.overflowX='auto';}
+</script>
+</body>
+</html>

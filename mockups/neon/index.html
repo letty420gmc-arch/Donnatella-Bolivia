@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#12040f">
+<title>Neón | Donatella, concepto</title>
+<style>
+body{background:#12040f;color:#fff}
+.sign{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:1.2rem;padding:1.5rem;text-align:center}
+.sign svg{width:min(94vw,760px);max-height:38svh;overflow:visible}
+.halo{width:min(62vw,36svh);aspect-ratio:1;border-radius:50%;border:5px solid #ff4fb4;box-shadow:0 0 30px #ff4fb4,inset 0 0 40px #ff4fb4;display:grid;place-items:center}
+.halo img{width:82%}
+.sign text{font-family:var(--d);fill:transparent;stroke-width:3;stroke:#ff4fb4;stroke-dasharray:900;filter:drop-shadow(0 0 6px #ff4fb4) drop-shadow(0 0 22px #ff4fb4)}
+.sign text.b{stroke:#3fe0ff;filter:drop-shadow(0 0 6px #3fe0ff) drop-shadow(0 0 20px #3fe0ff)}
+.cta{background:transparent;color:#fff;border:3px solid #ff4fb4;box-shadow:0 0 18px #ff4fb4,inset 0 0 14px #ff4fb4}
+.windows{padding:4rem 4vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.win{margin:0;border:3px solid #3fe0ff;border-radius:200px 200px 24px 24px;overflow:hidden;box-shadow:0 0 24px #3fe0ff88;filter:brightness(.45) saturate(.7);transition:filter .5s,box-shadow .5s}
+.win.lit{filter:none;box-shadow:0 0 44px #3fe0ff}
+.win img{width:100%;aspect-ratio:3/4;padding:8%;background:radial-gradient(circle,#3a0f4a,#12040f 70%)}
+.win figcaption{font:400 2rem var(--d);padding:1rem;text-align:center}
+.street{padding:4rem 4vw;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.street video{border-radius:24px;aspect-ratio:9/16;object-fit:cover;max-height:80svh;justify-self:center}
+.street h2,.end h2{font-size:clamp(2.6rem,7vw,5.5rem);text-shadow:0 0 20px #ff4fb4;margin-bottom:1.5rem}
+.end{padding:4rem 4vw 7rem}
+@media(max-width:760px){.street{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<main>
+<section class="sign"><h1 style="position:absolute;clip-path:inset(50%)">Donatella Donuts, antojo de noche</h1>
+<div class="halo"><img class="cut" src="/img/cut/choco.webp" alt="Dona de chocolate con chispas"></div>
+<svg viewBox="0 0 1000 520" aria-hidden="true"><text x="500" y="230" text-anchor="middle" font-size="220" textLength="960" lengthAdjust="spacingAndGlyphs">DONATELLA</text><text class="b" x="500" y="420" text-anchor="middle" font-size="140" textLength="940" lengthAdjust="spacingAndGlyphs">ANTOJO DE NOCHE</text></svg>
+<button class="cta" data-order="rellena">Encargar ahora</button></section>
+<section class="windows" id="win"></section>
+<section class="street"><video src="/video/caja.mp4" poster="/video/caja.jpg" autoplay muted loop playsinline></video><div><h2>Sales del cine y ahí estamos</h2><div class="links" id="links"></div></div></section>
+<section class="end"><h2>¿Fiesta esta noche?</h2><button class="cta" data-order="evento">Cotizar donas</button></section>
+</main>
+<script type="module">
+import {$,$$,gsap,ScrollTrigger,FLAVORS,branchLinks,sticker,reduced} from '../kit.js';
+$('#win').innerHTML=FLAVORS.map(f=>`<figure class="win">${sticker(f)}<figcaption>${f.name}</figcaption></figure>`).join('');
+$('#links').innerHTML=branchLinks();
+$$('.win').forEach(w=>ScrollTrigger.create({trigger:w,start:'top 62%',end:'bottom 30%',toggleClass:{targets:w,className:'lit'}}));
+if(!reduced)document.fonts.ready.then(()=>gsap.timeline().from('.sign text',{strokeDashoffset:900,duration:2.2,stagger:.6,ease:'power1.inOut'}).to('.sign text.b',{opacity:.2,duration:.06,repeat:5,yoyo:true}));
+</script>
+</body>
+</html>

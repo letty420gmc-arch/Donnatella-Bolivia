@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#c3137e">
+<title>El chat | Donatella, concepto</title>
+<style>
+body{background:#c3137e;color:#22092f}
+.shelf{display:flex;gap:.6rem;overflow-x:auto;align-self:stretch;flex:none;padding-bottom:.4rem}.shelf button{flex:0 0 150px;border:0;border-radius:20px;background:#fff;font:400 1.05rem var(--d);color:inherit;padding:.6rem;cursor:pointer}.shelf img{width:100%;aspect-ratio:1}
+.phone{max-width:620px;margin:0 auto;min-height:100svh;background:#ffe7f3;display:flex;flex-direction:column}
+header{position:sticky;top:0;background:#c3137e;color:#fff;padding:1rem 1.2rem;z-index:2}
+header h1{font-size:1.9rem}header p{font-size:.85rem}
+#log{flex:1;padding:1.2rem;display:flex;flex-direction:column;gap:.7rem}
+.m{max-width:84%;padding:.7rem 1rem;border-radius:20px 20px 20px 5px;background:#fff;align-self:flex-start;box-shadow:0 2px 0 #0001}
+.m.me{align-self:flex-end;background:#3a1260;color:#fff;border-radius:20px 20px 5px 20px}
+.m.pic{padding:.3rem;width:min(300px,80%)}.m.pic img{border-radius:16px;aspect-ratio:1;width:100%;object-fit:cover}.m.pic img.cut{object-fit:contain;background:#ffd4dd;padding:6%}.m.pic b{display:block;padding:.3rem .6rem;font:400 1.3rem var(--d)}
+#opts{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end;padding:1rem 1rem 4.4rem;background:#ffe7f3}
+#opts button{min-height:46px;border:2px solid #c3137e;background:#fff;color:#c3137e;border-radius:99px;padding:0 1.1rem;font:800 .95rem var(--b);cursor:pointer}
+</style>
+</head>
+<body>
+
+<main class="phone"><header><h1>Donatella</h1><p>Tella responde al toque</p></header><div id="log" aria-live="polite"></div><div id="opts"></div></main>
+<script type="module">
+import {$,gsap,FLAVORS,PRODUCTS,BRANCHES,openOrder,mapsUrl,DAY_NAMES,reduced} from '../kit.js';
+const log=$('#log'),opts=$('#opts'),cart=[];let started=false;addEventListener('pointerdown',()=>started=true,{once:true});addEventListener('keydown',()=>started=true,{once:true});
+const add=(html,cls='')=>{const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;log.append(d);if(!reduced)gsap.from(d,{scale:.6,y:20,autoAlpha:0,transformOrigin:cls==='me'?'100% 100%':'0 100%',duration:.45,ease:'back.out(1.8)'});if(started)d.scrollIntoView({block:'nearest'});};
+const ask=list=>{opts.innerHTML='';list.forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{add(label,'me');fn();};opts.append(b);});};
+const home=()=>ask([['Ver sabores',sabores],['Promos',promo],['¿Dónde están?',where],['Armar pedido',order]]);
+function sabores(){add('Estos son los que más piden. Toca uno.');ask([...FLAVORS.map(f=>[f.name,()=>{add(`<img class="cut" src="/img/cut/${f.img}.webp" alt=""><b>${f.name}</b>`,'pic');add(f.text);ask([['Sumar '+f.name,()=>{cart.push(f.name);add(`Anotado. Llevas ${cart.length}.`);home();}],['Otro sabor',sabores],['Armar pedido',order]]);}])]);}
+function promo(){add(PRODUCTS.filter(p=>p.price).map(p=>`<b>${p.name}</b>: ${p.price} Bs los ${DAY_NAMES[p.day]}`).join('<br>'));home();}
+function where(){add(BRANCHES.map(b=>`<a href="${mapsUrl(b)}" target="_blank" rel="noopener">${b.name}</a>`).join('<br>'));home();}
+function order(){add('Va. Completa caja, sucursal y día.');openOrder('remix',cart.length?'Sabores: '+cart.join(', '):'');home();}
+add('¡Hola! Soy Tella 🍩');add('<img src="/img/letrero.webp" alt="Letrero de Donatella">','pic');add('Estos son los que más piden. Toca uno para sumarlo a tu caja.');
+const shelf=document.createElement('div');shelf.className='shelf';shelf.setAttribute('data-lenis-prevent-touch','');
+FLAVORS.forEach(f=>{const b=document.createElement('button');b.innerHTML=`<img class="cut" src="/img/cut/${f.img}.webp" alt="">${f.name}`;b.onclick=()=>{cart.push(f.name);add('Sumar '+f.name,'me');add(`Anotado. Llevas ${cart.length}.`);home();};shelf.append(b);});log.append(shelf);
+add('¿Cuánto cuesta una caja?','me');add(PRODUCTS.filter(p=>p.price).map(p=>`<b>${p.name}</b>: ${p.price} Bs los ${DAY_NAMES[p.day]}`).join('<br>'));
+add('¿Qué se te antoja hoy?');home();scrollTo(0,0);
+</script>
+</body>
+</html>

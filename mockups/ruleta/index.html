@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0f7c84">
+<title>La ruleta | Donatella, concepto</title>
+<style>
+body{background:#0f7c84;color:#fff}
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;padding:4vw;overflow:hidden}
+.hero h1{font-size:clamp(3.2rem,8vw,7.5rem)}
+.hero p{font-size:1.2rem;margin:1.2rem 0 2rem;max-width:30ch}
+.cta{background:#ffd21f;color:#3a1200}
+.wheelbox{position:relative;width:min(88vw,620px);aspect-ratio:1;justify-self:center}
+.wheel{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -30deg,#5b2a86 0 60deg,#8e1650 0 120deg,#b4561c 0 180deg,#ff4fb4 0 240deg,#d9f4f1 0 300deg,#3b1d6e 0);border:14px solid #fff;box-shadow:0 30px 60px #0006}
+.wheel img{position:absolute;width:31%;aspect-ratio:1;left:36.5%;top:36.5%}
+.pin{position:absolute;top:-18px;left:50%;translate:-50% 0;border:24px solid transparent;border-top:48px solid #ffd21f;z-index:2;filter:drop-shadow(0 4px 4px #0006)}
+.hub{position:absolute;inset:38%;border-radius:50%;border:8px solid #fff;background:#c3137e;color:#fff;font:400 clamp(1.3rem,3vw,2.2rem) var(--d);cursor:pointer;z-index:2}
+.res{min-height:7rem;margin-top:1.5rem}.res h2{font-size:2.8rem;color:#ffd21f}
+.all{background:#fff;color:#073c41;padding:5rem 5vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30%),1fr));gap:1.5rem}
+@media(max-width:860px){.all{grid-template-columns:1fr 1fr}.all p{font-size:.85rem}.all h3{font-size:1.4rem}}
+.all article{display:grid;gap:.5rem}.all img{border-radius:50%;aspect-ratio:1;width:100%;background:#d9f4f1;padding:6%}
+.all h3{font-size:2rem;text-align:center}.all p{text-align:center}
+.end{padding:5rem 5vw 7rem;display:grid;gap:1.5rem}.end h2{font-size:clamp(2.6rem,7vw,5rem)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center;padding-top:3rem}.hero p{margin-inline:auto}}
+</style>
+</head>
+<body>
+
+<main>
+<section class="hero"><div><h1>¿No sabes cuál? Gira.</h1><p>La ruleta decide tu próxima dona en Donatella.</p><div class="res" aria-live="polite"><h2 id="name">Toca girar</h2><p id="line"></p></div><button class="cta" id="order">Pedir esta</button></div>
+<div class="wheelbox"><span class="pin"></span><div class="wheel" id="wheel"></div><button class="hub" id="spin">Girar</button></div></section>
+<section class="all" id="all"></section>
+<section class="end"><h2>Retírala donde quieras</h2><div class="links" id="links"></div></section>
+</main>
+<script type="module">
+import {$,$$,gsap,FLAVORS,branchLinks,sticker,openOrder,reduced} from '../kit.js';
+const wheel=$('#wheel');wheel.innerHTML=FLAVORS.map(sticker).join('');
+$$('img',wheel).forEach((im,i)=>{gsap.set(im,{rotate:i*60,transformOrigin:'50% 50%'});const a=(i*60-90)*Math.PI/180;im.style.left=34.5+32*Math.cos(a)+'%';im.style.top=34.5+32*Math.sin(a)+'%';});
+let rot=0,pick=null;
+$('#spin').onclick=()=>{const i=Math.floor(Math.random()*6);rot=Math.ceil(rot/360)*360+1800-i*60;
+ gsap.to(wheel,{rotate:rot,duration:reduced?0:4.2,ease:'power4.out',onComplete:()=>{pick=FLAVORS[i];$('#name').textContent=pick.name;$('#line').textContent=pick.text;}});};
+$('#order').onclick=()=>openOrder('remix',pick?`Me salió ${pick.name} en la ruleta`:'');
+$('#all').innerHTML=FLAVORS.map(f=>`<article>${sticker(f)}<h3>${f.name}</h3><p>${f.line}</p></article>`).join('');
+$('#links').innerHTML=branchLinks();
+if(!reduced)gsap.from('.wheelbox',{rotate:-200,scale:.4,duration:1.4,ease:'back.out(1.4)'});
+</script>
+</body>
+</html>

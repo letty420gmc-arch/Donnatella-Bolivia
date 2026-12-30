@@ -1,0 +1,25 @@
+:root{--d:'Lilita One',sans-serif;--b:'Figtree Variable',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:400 1rem/1.5 var(--b);overflow-x:clip}
+main{overflow-x:clip}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:.95;margin:0}
+p{margin:0}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffd21f;outline-offset:3px}
+img.cut{object-fit:contain;filter:drop-shadow(0 14px 12px #0005)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 1.6rem;border:0;border-radius:99px;font:800 1rem var(--b);cursor:pointer;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:.6rem}
+.links a{border:2px solid currentColor;border-radius:99px;padding:.55rem 1.1rem;font-weight:700;text-decoration:none}
+.kit-sheet{border:0;border-radius:28px;padding:1.5rem;width:min(420px,92vw);color:#220a3a;box-shadow:0 30px 80px #0008}
+.kit-sheet::backdrop{background:#1a0030aa}
+.kit-sheet form{display:grid;gap:.8rem}
+.kit-sheet h2{font-size:2rem}
+.kit-sheet label{display:grid;gap:.2rem;font-weight:700}
+.kit-sheet select,.kit-sheet input{font:inherit;min-height:46px;border:2px solid #eed3e3;border-radius:12px;padding:0 .7rem;background:#fff;color:inherit;width:100%}
+.kit-sheet div{display:flex;justify-content:space-between}
+.kit-sheet button{min-height:46px;padding:0 1.3rem;border-radius:99px;border:2px solid #c3137e;font:800 1rem var(--b);background:#fff;color:#c3137e;cursor:pointer}
+.kit-sheet button[value=send]{background:#c3137e;color:#fff}
+.kit-back{position:fixed;left:8px;bottom:8px;z-index:50;background:#fff;color:#220a3a;border-radius:99px;padding:.55rem 1rem;font:800 .85rem var(--b);text-decoration:none;box-shadow:0 6px 20px #0004}
+@media(max-width:700px){.kit-back{font-size:.7rem;padding:.3rem .6rem;opacity:.9}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

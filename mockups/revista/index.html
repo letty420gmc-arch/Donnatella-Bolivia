@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
+<title>La revista | Donatella, concepto</title>
+<style>
+body{background:#fff;color:#16060f}
+.cover{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:2vw 3vw 4rem;background:#ff4fb4;color:#fff}
+.mast{font-size:17vw;text-align:center;line-height:.85}
+.shot{position:relative;min-height:46svh}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding-top:1.2rem;font:400 clamp(1.1rem,2.6vw,2.2rem)/1.05 var(--d)}
+.spread{display:grid;grid-template-columns:1fr 1fr;min-height:90svh}
+.spread img{width:100%;height:100%;object-fit:cover;min-height:380px}
+.spread>div{padding:7vw 5vw;align-self:center;display:grid;gap:1.2rem}
+.spread h2{font-size:clamp(2.6rem,5.4vw,5.2rem);color:#c3137e}
+.spread p{font-size:1.15rem;column-count:1;max-width:42ch}
+.spread:nth-of-type(even) img{order:2}
+.cta{background:#16060f;color:#fff;justify-self:start}
+.prices{padding:6rem 5vw;columns:2 320px;column-gap:4rem}
+.prices h2{font-size:clamp(3rem,8vw,6rem);column-span:all;margin-bottom:2rem}
+.prices div{break-inside:avoid;border-top:4px solid #16060f;padding:1rem 0 2rem;display:flex;justify-content:space-between;font:400 1.8rem var(--d)}
+.back{background:#16060f;color:#fff;padding:5rem 5vw 7rem;display:grid;gap:2rem}.back h2{font-size:clamp(2.6rem,7vw,5.5rem)}
+@media(max-width:760px){.spread{grid-template-columns:1fr}.spread:nth-of-type(even) img{order:0}.lines{grid-template-columns:1fr;gap:.4rem}}
+</style>
+</head>
+<body>
+
+<main>
+<section class="cover"><h1 class="mast">DONATELLA</h1><div class="shot"><img src="/img/chocolate-derretido.webp" alt="Dona bañada en chocolate"></div>
+<div class="lines"><p>El chocolate que se desborda</p><p>Martes de caja desde 36 Bs</p><p>Mesas dulces para tu evento</p></div></section>
+<div id="spreads"></div>
+<section class="prices" id="prices"><h2>La cuenta, clara</h2></section>
+<section class="back"><h2>Dónde conseguir este número</h2><div class="links" id="links"></div></section>
+</main>
+<script type="module">
+import {$,$$,gsap,FLAVORS,promos,branchLinks,DAY_NAMES,reduced} from '../kit.js';
+$('#spreads').innerHTML=FLAVORS.slice(0,4).map(f=>`<section class="spread"><img src="/img/${f.img}.webp" alt="Dona ${f.name}"><div><h2>${f.line}</h2><p>${f.text}</p><button class="cta" data-order="remix">Pedir ${f.name}</button></div></section>`).join('');
+$('#prices').insertAdjacentHTML('beforeend',promos().map(p=>`<div><span>${p.name}, ${DAY_NAMES[p.day]}</span><span>${p.price} Bs</span></div>`).join(''));
+$('#links').innerHTML=branchLinks();
+if(!reduced){gsap.from('.mast',{yPercent:100,duration:1,ease:'power4.out'});
+ gsap.to('.shot img',{scale:1.18,scrollTrigger:{trigger:'.cover',start:'top top',end:'bottom top',scrub:true}});
+ $$('.spread').forEach(s=>gsap.from(s.querySelector('img'),{clipPath:'inset(0 0 100% 0)',duration:1.1,ease:'power3.inOut',scrollTrigger:{trigger:s,start:'top 75%'}}));}
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffd21f">
+<title>Feria cruceña | Donatella, concepto</title>
+<style>
+body{background:#ffd21f;color:#2b0b22}
+.hero{min-height:100svh;padding:clamp(150px,24svh,240px) 5vw;display:grid;align-content:center;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(3.2rem,13.5vw,13rem);color:#e0115f;line-height:.82;pointer-events:none}
+.hero h1 span{display:block;color:#2b0b22}
+.stk{position:absolute;width:clamp(100px,15vw,220px);aspect-ratio:1;cursor:grab;touch-action:none;z-index:2}
+.stk img{width:100%;height:100%;pointer-events:none}
+.tag{justify-self:start;background:#e0115f;color:#fff;font:400 clamp(1.6rem,4vw,3rem) var(--d);padding:.6rem 1.4rem;rotate:-3deg;margin-top:2rem;border:0;cursor:pointer;z-index:3}
+.board{background:#2b0b22;color:#fff;padding:5rem 6vw}
+.board h2{font-size:clamp(2.8rem,8vw,6rem);color:#ffd21f;margin-bottom:2rem}
+.line{display:flex;align-items:baseline;gap:.8rem;width:100%;background:none;border:0;border-bottom:3px dotted #ffffff55;color:inherit;font:400 clamp(1.4rem,4.4vw,3.2rem) var(--d);padding:1rem 0;cursor:pointer;text-align:left}
+.line i{flex:1}.line b{font-weight:400;color:#ffd21f}.line small{font:700 .9rem var(--b)}
+.line:hover{color:#ff8ac4}
+.strip{display:flex;overflow-x:auto;background:#e0115f;padding:2rem;gap:1.5rem}
+.strip figure{margin:0;flex:0 0 260px;background:#fff;padding:.7rem .7rem 1rem;rotate:-2deg;font:400 1.5rem var(--d)}
+.strip figure:nth-child(even){rotate:2.5deg}
+.strip img{aspect-ratio:1;width:100%;background:#ffd4dd}
+.end{padding:5rem 6vw 7rem;display:grid;gap:2rem}
+.end h2{font-size:clamp(3rem,9vw,7rem)}
+</style>
+</head>
+<body>
+
+<main>
+<section class="hero" id="hero"><h1>DONAS<span>FRESQUITAS</span></h1><button class="tag" data-order="clasica">Pide las tuyas, desde 7 Bs</button></section>
+<section class="board"><h2>La pizarra</h2><div id="board"></div></section>
+<div class="strip" id="strip" data-lenis-prevent-touch></div>
+<section class="end"><h2>¿Cuál te queda al paso?</h2><div class="links" id="links"></div></section>
+</main>
+<script type="module">
+import {$,$$,gsap,FLAVORS,promos,branchLinks,sticker,DAY_NAMES,reduced} from '../kit.js';
+const hero=$('#hero'),spots=innerWidth>700?[[6,3],[30,1],[56,4],[80,2],[60,77],[81,73]]:[[3,3],[37,9],[68,2],[6,79],[40,75],[68,83]];
+FLAVORS.forEach((f,i)=>{const d=document.createElement('div');d.className='stk';d.innerHTML=sticker(f);d.style.left=spots[i][0]+'%';d.style.top=spots[i][1]+'%';hero.append(d);
+ let o=null;d.onpointerdown=e=>{o={x:e.clientX-(+gsap.getProperty(d,'x')),y:e.clientY-(+gsap.getProperty(d,'y'))};d.setPointerCapture(e.pointerId);gsap.to(d,{scale:1.12,rotate:8,duration:.2})};
+ d.onpointermove=e=>o&&gsap.set(d,{x:e.clientX-o.x,y:e.clientY-o.y});
+ d.onpointerup=d.onpointercancel=()=>{o=null;gsap.to(d,{scale:1,rotate:0,duration:.5,ease:'elastic.out(1,.4)'})};});
+$('#board').innerHTML=promos().map(p=>`<button class="line" data-order="${p.id}">${p.name}<small>${DAY_NAMES[p.day]}</small><i></i><b>${p.price} Bs</b></button>`).join('');
+$('#strip').innerHTML=FLAVORS.map(f=>`<figure>${sticker(f)}<figcaption>${f.name}</figcaption></figure>`).join('');
+$('#links').innerHTML=branchLinks();
+if(!reduced){gsap.from('.stk',{scale:0,stagger:.08,ease:'back.out(2)',duration:.6});gsap.from('.line',{x:-80,autoAlpha:0,stagger:.08,scrollTrigger:{trigger:'.board',start:'top 70%'}});}
+</script>
+</body>
+</html>

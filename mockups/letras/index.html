@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#2b0f06">
+<title>Puro antojo | Donatella, concepto</title>
+<style>
+body{background:#2b0f06;color:#ffd4e8}
+.intro{height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.mv{white-space:nowrap;font:400 12vw/1 var(--d);text-transform:uppercase;width:max-content;margin-inline:auto}
+.mv:nth-child(1){font-size:14.6vw}.mv:nth-child(3){font-size:17vw;color:#fff}
+.pair{display:flex;justify-content:center;gap:2vw;padding-top:4svh}.pair img{width:28vw;max-width:300px}
+.mv:nth-child(2){color:#ff4fb4}
+.list{padding:10svh 0}
+.fl{display:block;width:100%;background:none;border:0;border-top:2px solid #ffd4e833;color:inherit;text-align:left;font:400 clamp(3.4rem,13vw,12rem)/1.05 var(--d);padding:0 4vw;cursor:pointer;transition:background-color .25s,color .25s}
+.fl small{display:block;font:600 1rem var(--b);padding-bottom:1rem;opacity:.85}
+.fl:hover,.fl:focus-visible,.fl.on{background:var(--c);color:#fff}
+.float{position:fixed;left:0;top:0;width:min(38vw,340px);aspect-ratio:1;pointer-events:none;scale:0;z-index:3;}
+.float img{width:100%;height:100%}
+.pr{background:#ff4fb4;color:#2b0f06;padding:5rem 4vw;display:grid;gap:1rem}
+.pr button{background:none;border:0;text-align:left;font:400 clamp(2rem,6.4vw,5.6rem) var(--d);color:inherit;cursor:pointer;padding:0}
+.pr button:hover{color:#fff}
+.end{padding:5rem 4vw 7rem;display:grid;gap:2rem}.end h2{font-size:clamp(3rem,10vw,9rem)}
+@media(hover:none){.float{width:44vw;left:auto;right:4vw;top:30svh}}
+</style>
+</head>
+<body>
+
+<main>
+<section class="intro"><h1 style="position:absolute;clip-path:inset(50%)">Donatella Donuts</h1><div class="mv">altamente adictivas</div><div class="mv">e irresistibles</div><div class="mv">donatella</div><div class="pair"><img class="cut" src="/img/cut/oreo.webp" alt=""><img class="cut" src="/img/cut/choco.webp" alt=""><img class="cut" src="/img/cut/dulce.webp" alt=""></div></section>
+<section class="list" id="list"></section>
+<section class="pr" id="pr"></section>
+<section class="end"><h2>Santa Cruz, ven por la tuya</h2><div class="links" id="links"></div></section>
+</main>
+<div class="float" id="float"><img class="cut" alt=""></div>
+<script type="module">
+import {$,$$,gsap,ScrollTrigger,FLAVORS,promos,branchLinks,DAY_NAMES,openOrder,reduced} from '../kit.js';
+$('#list').innerHTML=FLAVORS.map(f=>`<button class="fl" style="--c:${f.bg}">${f.name}<small>${f.text}</small></button>`).join('');
+$('#pr').innerHTML=promos().map(p=>`<button data-order="${p.id}">${p.name} ${p.price} Bs los ${DAY_NAMES[p.day]}</button>`).join('');
+$('#links').innerHTML=branchLinks();
+const fl=$('#float'),im=$('img',fl),mouse=matchMedia('(hover: hover)').matches;
+const show=i=>{im.src=`/img/cut/${FLAVORS[i].img}.webp`;gsap.to(fl,{scale:1,rotate:gsap.utils.random(-14,14),duration:.4,ease:'back.out(2)'});};
+$$('.fl').forEach((b,i)=>{b.onclick=()=>openOrder('remix','Quiero '+FLAVORS[i].name);
+ if(mouse){b.onpointerenter=()=>show(i);}else ScrollTrigger.create({trigger:b,start:'top 55%',end:'bottom 55%',onToggle:x=>{b.classList.toggle('on',x.isActive);if(x.isActive)show(i);}});});
+$('#list').onpointerleave=()=>gsap.to(fl,{scale:0,duration:.2});
+if(mouse)addEventListener('pointermove',e=>gsap.to(fl,{x:e.clientX-160,y:e.clientY-170,duration:.5}));
+else ScrollTrigger.create({trigger:'#list',start:'top 60%',end:'bottom 40%',onLeave:()=>gsap.to(fl,{scale:0}),onLeaveBack:()=>gsap.to(fl,{scale:0})});
+const fit=()=>$$('.mv').forEach((r,i)=>{r.style.fontSize='100px';r.style.fontSize=100*innerWidth*[.94,.9,.8][i]/r.offsetWidth+'px';});document.fonts.ready.then(fit);addEventListener('resize',fit);
+if(!reduced)$$('.mv').forEach((r,i)=>gsap.fromTo(r,{xPercent:0},{xPercent:i%2?30:-30,ease:'none',scrollTrigger:{trigger:'.intro',start:'top top',end:'bottom top',scrub:true}}));
+</script>
+</body>
+</html>

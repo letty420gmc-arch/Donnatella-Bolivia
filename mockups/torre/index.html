@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#2a0b55">
+<title>La torre | Donatella, concepto</title>
+<style>
+body{background:#2a0b55;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+section{height:100svh;display:flex;align-items:center;padding:6vw;position:relative}
+section:nth-child(even){justify-content:flex-end;text-align:right}
+section div{max-width:min(34vw,420px)}
+h1{font-size:clamp(3rem,8vw,7rem)}h2{font-size:clamp(2.2rem,5vw,4.4rem)}
+p{margin-top:1rem}.cta{background:#ff4fb4;color:#2a0b55;margin-top:1.4rem}
+.last{height:auto;min-height:100svh;flex-direction:column;justify-content:center;gap:1.5rem;text-align:center;background:#ff4fb4;color:#2a0b55;z-index:1}
+.last div{max-width:900px}.last .links{justify-content:center}.last .cta{background:#2a0b55;color:#fff}
+@media(max-width:800px){section,section:nth-child(even){align-items:flex-end;justify-content:center;text-align:center;padding-bottom:5.5rem}section div{max-width:100%;background:#2a0b55ee;border-radius:24px;padding:1.2rem;position:relative;z-index:1}section.last div{background:none}}
+</style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+<main id="m"><section><div><h1>La torre de los antojos</h1><p>Baja piso por piso. Cada uno es un sabor.</p></div></section></main>
+<script type="module">
+import {$,gsap,ScrollTrigger,FLAVORS,branchLinks,reduced} from '../kit.js';
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {makeDonut} from '../../src/donut3d.js';
+$('#m').insertAdjacentHTML('beforeend',FLAVORS.map(f=>`<section data-c="${f.deep}"><div><h2>${f.name}</h2><p>${f.text}</p><button class="cta" data-order="remix">Quiero esta</button></div></section>`).join('')+`<section class="last"><div><h2>Llévate la torre entera</h2></div><button class="cta" data-order="evento">Cotizar para mi evento</button><div class="links">${branchLinks()}</div></section>`);
+try{
+const r=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,alpha:true});r.toneMapping=THREE.NeutralToneMapping;
+const s=new THREE.Scene();s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.55;
+const key=new THREE.DirectionalLight('#ffe3bd',2.4);key.position.set(-4,6,5);const rim=new THREE.DirectionalLight('#ff9ad5',2.6);rim.position.set(5,2,-3);s.add(key,rim);
+const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+const GAP=2.9,donuts=FLAVORS.map((f,i)=>{const d=makeDonut(f);d.position.y=-GAP*(i+1);d.rotation.x=.12;s.add(d);return d;});
+const st={p:0};let wide=true;
+const size=()=>{r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();wide=innerWidth>800;draw();};
+function draw(){const floor=st.p*7,y=-GAP*Math.min(floor,6);
+ donuts.forEach((d,i)=>{const k=i+1,rest=k%2?-1.9:1.9,side=wide?(k===1&&floor<1?1.9-3.8*floor:rest):0;d.position.x=side;d.rotation.y=(floor-k)*1.8;d.scale.setScalar(wide?1:.82);});
+ cam.position.set(0,y+2.6,wide?11:15);cam.lookAt(0,y-(floor<1?(1-floor)*(wide?1.9:-.6):0)-(wide?0:2),0);r.render(s,cam);}
+addEventListener('resize',size);size();
+ScrollTrigger.create({trigger:'#m',start:'top top',end:()=>'+='+innerHeight*7,onUpdate:x=>{st.p=x.progress;draw();},invalidateOnRefresh:true});
+}catch{$('#c').remove();}
+</script>
+</body>
+</html>

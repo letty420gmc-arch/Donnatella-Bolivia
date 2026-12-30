@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#8e1650">
+<title>Arma la mesa | Donatella, concepto</title>
+<style>
+body{background:#8e1650;color:#fff}
+.table{min-height:100svh;padding:1.5rem 4vw 5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.table h1{grid-column:1/-1;text-align:center;font-size:clamp(2.6rem,7vw,6rem)}
+.tray{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.d{border:0;padding:0;border-radius:50%;aspect-ratio:1;cursor:grab;touch-action:none;background:radial-gradient(closest-side,#fff 80%,#ffd4dd 82%);box-shadow:0 12px 24px #0006;position:relative}
+.d img,.slot img{width:100%;height:100%;pointer-events:none}
+.box{background:#ff66c4;border-radius:34px;padding:1.4rem;display:grid;gap:1rem;box-shadow:0 30px 50px #0005}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;background:#fff;border-radius:22px;padding:1rem}
+.slot{aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#ffe3f1 75%,#fff)}
+.box p{text-align:center;font:400 1.6rem var(--d)}
+.cta{background:#fff;color:#8e1650}.cta:disabled{opacity:.5}
+.ev{background:#fff3c4;color:#3a0a2a;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.ev img{width:100%;height:100%;object-fit:cover}.ev div{padding:6vw;display:grid;gap:1.4rem;justify-items:start}
+.ev h2,.end h2{font-size:clamp(2.6rem,6vw,5rem)}.ev .cta{background:#8e1650;color:#fff}
+.end{padding:5rem 4vw 7rem;display:grid;gap:1.5rem}
+@media(max-width:820px){.table,.ev{grid-template-columns:1fr}.d{touch-action:manipulation}}
+</style>
+</head>
+<body>
+
+<main>
+<section class="table"><h1>Arma tu caja con las manos</h1>
+<div class="tray" id="tray"></div>
+<div class="box"><p id="count">Arrastra o toca seis donas</p><div class="grid" id="grid"></div><button class="cta" id="go" disabled>Pedir mi caja</button></div></section>
+<section class="ev"><img src="/img/chocolate-derretido.webp" alt="Dona bañada en chocolate"><div><h2>Para mesas dulces grandes</h2><p>Cumpleaños, oficina y bodas. Cotizamos a tu medida.</p><button class="cta" data-order="evento">Cotizar mi evento</button></div></section>
+<section class="end"><h2>Retiro en sucursal</h2><div class="links" id="links"></div></section>
+</main>
+<script type="module">
+import {$,$$,gsap,FLAVORS,branchLinks,sticker,openOrder,reduced} from '../kit.js';
+const box=[],grid=$('#grid');
+const paint=()=>{grid.innerHTML=Array.from({length:6},(_,i)=>`<div class="slot" data-i="${i}">${box[i]?sticker(box[i]):''}</div>`).join('');$('#count').textContent=box.length?`${box.length} de 6`:'Arrastra o toca seis donas';$('#go').disabled=!box.length;};
+const add=f=>{if(box.length<6){box.push(f);paint();if(!reduced)gsap.from(grid.children[box.length-1],{scale:1.8,rotate:40,duration:.5,ease:'back.out(2)'});}};
+FLAVORS.forEach(f=>{const b=document.createElement('button');b.className='d';b.setAttribute('aria-label','Sumar '+f.name);b.innerHTML=sticker(f);$('#tray').append(b);
+ let s=null,moved=false;
+ b.onpointerdown=e=>{s=[e.clientX,e.clientY];moved=false;b.setPointerCapture(e.pointerId);};
+ b.onpointermove=e=>{if(!s)return;const x=e.clientX-s[0],y=e.clientY-s[1];if(Math.hypot(x,y)>8)moved=true;gsap.set(b,{x,y,zIndex:9,scale:1.1});};
+ b.onpointerup=e=>{if(!s)return;s=null;const r=grid.getBoundingClientRect();if(moved&&e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)add(f);gsap.to(b,{x:0,y:0,scale:1,zIndex:1,duration:.5,ease:'back.out(1.6)'});};
+ b.onpointercancel=()=>{s=null;gsap.to(b,{x:0,y:0,scale:1});};
+ b.onclick=()=>{if(!moved)add(f);moved=false;};});
+grid.onclick=e=>{const i=e.target.closest('.slot')?.dataset.i;if(box[i]){box.splice(+i,1);paint();}};
+$('#go').onclick=()=>openOrder('remix','Mi caja: '+box.map(f=>f.name).join(', '));
+$('#links').innerHTML=branchLinks();paint();
+if(!reduced)gsap.from('.d',{y:-300,autoAlpha:0,stagger:.07,duration:.8,ease:'bounce.out'});
+</script>
+</body>
+</html>
