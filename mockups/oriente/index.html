@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#06452f">
+<title>Oriente Dulce | Donatella, identidad</title>
+<style>:root:root{--d:'Pacifico';--b:'Figtree Variable'}
+
+body{background:#06452f;color:#fff}
+h1,h2{line-height:1.25}
+.h{min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;position:relative;overflow:hidden;padding:4rem 5vw;gap:1rem}
+.leaf{position:absolute;width:min(62vw,560px);fill:#0f7a4c;pointer-events:none}
+.flower{position:absolute;width:clamp(70px,12vw,170px);pointer-events:none}
+.mark{font:400 clamp(2.8rem,8vw,7rem)/1.2 var(--d);position:relative;color:#ffd9ec}
+.h img.cut{width:min(78vw,48svh);position:relative}
+.h p{font-size:1.25rem;position:relative;max-width:30ch}
+.cta{background:#ff5fa8;color:#3a0420;position:relative}
+.band{background:#ff5fa8;color:#3a0420;padding:5rem 5vw;text-align:center}
+.band h2{font-size:clamp(2.4rem,7vw,5rem)}
+.fruit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;padding:5rem 5vw}
+.fruit article{background:#0f7a4c;border-radius:200px 200px 26px 26px;padding:1.4rem;text-align:center}
+.fruit h3{font:400 1.8rem var(--d)}
+@media(max-width:760px){.fruit{grid-template-columns:1fr 1fr;gap:.8rem}.fruit article{padding:.8rem}.fruit h3{font-size:1.2rem}}
+</style>
+</head>
+<body data-set="marcas" style="--logo-bg:#06452f;--logo-ink:#fff">
+<main>
+
+<section class="h" id="h"><h1 class="mark" data-logo>Oriente Dulce<br><span style="font:700 1rem var(--b)">Donatella, Santa Cruz</span></h1><img class="cut" src="/img/cut/mora.webp" alt="Dona de mora"><p>Dulce como la sombra a mediodía.</p><button class="cta" data-order="remix">Llevar a casa</button></section>
+<section class="band"><h2>Calorcito afuera, caja adentro</h2></section>
+<section class="fruit" id="f"></section>
+</main>
+<script type="module">
+import '@fontsource/pacifico';
+import {$,$$,gsap,ScrollTrigger,FLAVORS,BRANCHES,DAY_NAMES,promos,branchLinks,mapsUrl,openOrder,reduced,cut,board} from '../kit.js';
+const F=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
+
+const leaf='<path d="M10 290C20 150 110 30 290 10 280 170 180 280 10 290Z"/><path d="M10 290C90 200 180 110 270 30" stroke="#06452f" stroke-width="6" fill="none"/>'+[60,100,140,180].map(k=>`<path d="M${k} ${300-k}q${40} 0 ${90} ${-10}M${k} ${300-k}q0 -40 ${10} -90" stroke="#06452f" stroke-width="5" fill="none"/>`).join('');
+const petal='<g fill="#ff8ac4">'+[0,72,144,216,288].map(a=>`<path transform="rotate(${a} 50 50)" d="M50 50C28 30 32 4 50 8 68 4 72 30 50 50Z"/>`).join('')+'</g><circle cx="50" cy="50" r="7" fill="#ffd23f"/>';
+const h=$('#h');[['left:-14%;bottom:-6%',0],['right:-14%;top:-6%',180],['right:-20%;bottom:-12%',-80],['left:-20%;top:-12%',100]].forEach(([s,r])=>h.insertAdjacentHTML('afterbegin',`<svg class="leaf" viewBox="0 0 300 300" style="${s};rotate:${r}deg">${leaf}</svg>`));
+[['left:12%;top:24%'],['right:12%;bottom:12%'],['right:6%;top:46%'],['left:20%;bottom:8%']].forEach(([s])=>h.insertAdjacentHTML('beforeend',`<svg class="flower" viewBox="0 0 100 100" style="${s}">${petal}</svg>`));
+$('#f').innerHTML=FLAVORS.map(f=>`<article>${cut(f)}<h3>${f.name}</h3><p>${f.line}</p></article>`).join('');
+if(!reduced){$$('.leaf').forEach((l,i)=>gsap.to(l,{rotate:'+=7',duration:3+i*.6,yoyo:true,repeat:-1,ease:'sine.inOut'}));gsap.to('.flower',{rotate:360,duration:18,repeat:-1,ease:'none'});}
+
+board({"colors": [["Selva", "#06452f"], ["Hoja", "#0f7a4c"], ["Flor", "#ff5fa8"], ["Sol", "#ffd23f"]], "type": "Pacifico con cariño, Figtree para leer.", "voice": "Dulce como siesta."});
+</script>
+</body>
+</html>

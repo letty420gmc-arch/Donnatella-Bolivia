@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffdd00">
+<title>Súper Donatella | Donatella, identidad</title>
+<style>:root:root{--d:'Bangers';--b:'Figtree Variable'}
+
+body{background:#fff;color:#111}
+h1,h2{letter-spacing:.02em}
+.page{padding:1rem;display:grid;gap:1rem;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(34svh,auto)}
+.v{border:5px solid #111;position:relative;overflow:hidden;padding:1.2rem;display:grid;place-items:center;background:#ffdd00;background-image:radial-gradient(#0002 25%,#0000 26%);background-size:14px 14px}
+.v img{width:min(100%,46svh);position:relative}
+.cap{position:absolute;top:0;left:0;background:#fff;border-right:4px solid #111;border-bottom:4px solid #111;padding:.4rem .8rem;font:400 1.3rem var(--d);z-index:2;max-width:92%}
+.bub{position:absolute;bottom:14px;right:14px;background:#fff;border:4px solid #111;border-radius:50%;padding:1rem 1.4rem;font:400 1.5rem/1.05 var(--d);text-align:center;max-width:70%;z-index:2}
+.s6{grid-column:span 6}.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}
+.blue{background-color:#2ec5ff}.pink{background-color:#ff5fb0}.red{background-color:#ff3b30}.white{background-color:#fff}
+.id-logo .title{font-size:clamp(2.4rem,5vw,4rem)}
+.title{font:400 clamp(3.6rem,13vw,11rem)/.85 var(--d);color:#fff;-webkit-text-stroke:4px #111;paint-order:stroke fill;text-shadow:8px 8px 0 #111;text-align:center;rotate:-3deg}
+.boom{font:400 clamp(3rem,9vw,7rem) var(--d);color:#fff;-webkit-text-stroke:4px #111;paint-order:stroke fill;position:absolute;rotate:-10deg;bottom:8%;left:6%;z-index:2}
+.cta{background:#111;color:#fff;font:400 1.6rem var(--d)}
+@media(max-width:760px){.s4,.s3,.s2{grid-column:span 6}}
+</style>
+</head>
+<body data-set="marcas" style="--logo-bg:#ff3b30;--logo-ink:#fff">
+<main>
+
+<div class="page">
+<section class="v s6 red" style="min-height:70svh"><h1 class="title" data-logo>Súper<br>Donatella</h1></section>
+<section class="v s4 blue"><p class="cap">Santa Cruz. Tres de la tarde. El calor aprieta.</p><img class="cut" src="/img/cut/helado.webp" alt=""><p class="bub">¡Necesito algo rico!</p></section>
+<section class="v s2 white"><p class="cap">Entonces...</p><h2 style="font-size:4rem;text-align:center">¡UNA SEÑAL ROSADA!</h2></section>
+<section class="v s3 pink"><img class="cut" src="/img/cut/oreo.webp" alt=""><span class="boom">¡CRUNCH!</span></section>
+<section class="v s3"><img class="cut" src="/img/cut/dulce.webp" alt=""><p class="bub">Como en casa, pero mejor.</p></section>
+<section class="v s2 blue"><img class="cut" src="/img/cut/mora.webp" alt=""><span class="boom">¡ZAS!</span></section>
+<section class="v s2 red"><img class="cut" src="/img/cut/coco.webp" alt=""><p class="bub">Nieve.</p></section>
+<section class="v s2 pink"><img class="cut" src="/img/cut/choco.webp" alt=""><p class="bub">La clásica.</p></section>
+<section class="v s6 white"><div style="text-align:center"><h2 style="font-size:clamp(2.6rem,7vw,5rem)">Continuará en tu mesa</h2><button class="cta" data-order="remix">¡Pedir ya!</button></div></section>
+</div>
+</main>
+<script type="module">
+import '@fontsource/bangers';
+import {$,$$,gsap,ScrollTrigger,FLAVORS,BRANCHES,DAY_NAMES,promos,branchLinks,mapsUrl,openOrder,reduced,cut,board} from '../kit.js';
+const F=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
+
+if(!reduced){$$('.v').forEach((v,i)=>gsap.from(v,{scale:.8,rotate:i%2?4:-4,autoAlpha:0,duration:.45,ease:'back.out(2)',scrollTrigger:{trigger:v,start:'top 88%'}}));
+ $$('.boom').forEach(b=>gsap.from(b,{scale:4,autoAlpha:0,duration:.35,ease:'power4.in',scrollTrigger:{trigger:b,start:'top 85%'}}));}
+
+board({"colors": [["Amarillo", "#ffdd00"], ["Cian", "#2ec5ff"], ["Rosa", "#ff5fb0"], ["Rojo", "#ff3b30"]], "type": "Bangers para los golpes, Figtree para lo demás.", "voice": "¡Crunch!"});
+</script>
+</body>
+</html>

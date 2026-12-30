@@ -40,7 +40,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <div><button value="close" formnovalidate>Cerrar</button><button value="send">Enviar pedido</button></div>
   </form>
 </dialog>
-<a class="kit-back" href="/mockups/">Los 10 diseños</a>`);
+<a class="kit-back" href="/mockups/${document.body.dataset.set ? 'marcas/' : ''}">${document.body.dataset.set ? 'Las 20 marcas' : 'Los 10 diseños'}</a>`);
 const sheet = $('.kit-sheet');
 const form = $('form', sheet);
 export function openOrder(product, note = '') {
@@ -60,3 +60,21 @@ form.addEventListener('submit', async (e) => {
   const how = await sendToShop(orderMessage({ ...d, qty: 1 }));
   $('.kit-status', sheet).textContent = how === 'whatsapp' ? 'Abrimos WhatsApp con tu mensaje.' : how === 'instagram' ? 'Mensaje copiado. Pégalo en el chat de Instagram.' : 'Abrimos Instagram. Escribe tu pedido en el chat.';
 });
+
+/* Brand-identity pages: cut-out photo helper and the identity sheet under each concept. */
+export const cut = (f, extra = '') => `<img class="cut" src="/img/cut/${f.img ?? f}.webp" alt="Dona ${f.name ?? ''}" draggable="false" ${extra}>`;
+export function board({ colors, type, voice }) {
+  const copy = $('[data-logo]').cloneNode(true);
+  copy.removeAttribute('data-logo');
+  copy.removeAttribute('style');
+  copy.classList.add('logo-copy');
+  const logo = copy.outerHTML;
+  $('main').insertAdjacentHTML('beforeend', `<section class="id">
+  <h2>La identidad</h2>
+  <div class="id-logo">${logo}</div>
+  <ul class="id-sw">${colors.map(([n, h]) => `<li style="background:${h}"><span>${n}<br>${h}</span></li>`).join('')}</ul>
+  <div class="id-type"><p class="id-big">Aa Ññ 36 Bs</p><p>${type}</p><p>“${voice}”</p></div>
+  <div class="id-buy"><button class="cta" data-order="remix">Hacer un pedido</button><div class="links">${branchLinks()}</div></div>
+</section>`);
+  if (!reduced) gsap.from('.id-sw li', { yPercent: 60, autoAlpha: 0, stagger: 0.07, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.id-sw', start: 'top 85%' } });
+}

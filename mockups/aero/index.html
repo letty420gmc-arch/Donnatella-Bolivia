@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0a3cff">
+<title>Aero Donatella | Donatella, identidad</title>
+<style>:root:root{--d:'Unbounded';--b:'Figtree Variable'}
+
+body{background:#0a3cff;color:#fff}
+.h{min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:5vw;overflow:hidden;gap:1.4rem;position:relative}
+.wing{font:400 clamp(1.4rem,3vw,2rem)/1.1 var(--d);display:flex;gap:.8rem;align-items:center}
+.wing svg{width:70px;fill:currentColor}
+.h h1{font-size:clamp(2.6rem,9vw,8rem)}
+.win{width:min(64vw,340px);aspect-ratio:3/4;border-radius:999px;border:18px solid #dfe6ff;background:linear-gradient(#8fd0ff,#fff);overflow:hidden;position:relative;box-shadow:0 0 0 8px #8ea2e8}
+.win img{position:absolute;width:86%;left:7%;top:30%}
+.cloud{position:absolute;background:#fff;border-radius:99px;height:28px}
+.passes{padding:5rem 5vw;display:grid;gap:1.4rem;max-width:900px;margin:auto}
+.pass{display:grid;grid-template-columns:1fr 150px;background:#fff;color:#0b1650;border-radius:22px;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;overflow:hidden}
+.pass>span{padding:1.4rem;display:grid;gap:.4rem}
+.pass h2{font-size:clamp(1.4rem,4vw,2.6rem)}
+.pass .stub{border-left:4px dashed #0a3cff;background:#ff6a2b;place-items:center;padding:.8rem}
+.stub img{width:100%}
+.route{display:flex;gap:.8rem;align-items:center;font-weight:800}
+.route i{flex:1;border-top:3px dotted #0a3cff}
+</style>
+</head>
+<body data-set="marcas" style="--logo-bg:#0a3cff;--logo-ink:#fff">
+<main>
+
+<section class="h"><div class="wing" data-logo><svg viewBox="0 0 64 24"><path d="M0 4h26l6 8 6-8h26L50 14H38l-6 9-6-9H14Z"/></svg><span>Aero<br>Donatella</span></div>
+<h1>Vuela al antojo</h1>
+<div class="win"><span class="cloud" style="width:120px;top:16%;left:-20%"></span><span class="cloud" style="width:80px;top:74%;left:60%"></span><img class="cut" src="/img/cut/coco.webp" alt="Dona de coco"></div>
+<p>Toca un pase para reservar tu destino.</p></section>
+<section class="passes" id="p"></section>
+</main>
+<script type="module">
+import '@fontsource/unbounded';
+import {$,$$,gsap,ScrollTrigger,FLAVORS,BRANCHES,DAY_NAMES,promos,branchLinks,mapsUrl,openOrder,reduced,cut,board} from '../kit.js';
+const F=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
+
+$('#p').innerHTML=FLAVORS.map((f,i)=>`<button class="pass"><span><h2>${f.name}</h2><span class="route">Santa Cruz<i></i>${f.name}</span><span>${f.line}</span><span>Embarque en ${BRANCHES[i].name}</span></span><span class="stub">${cut(f)}</span></button>`).join('');
+$$('.pass').forEach((b,i)=>b.onclick=()=>openOrder('remix','Destino: '+FLAVORS[i].name));
+if(!reduced){$$('.cloud').forEach((c,i)=>gsap.to(c,{x:i?-420:520,duration:6+i*3,repeat:-1,ease:'none'}));gsap.to('.win img',{y:-24,yoyo:true,repeat:-1,duration:1.8,ease:'sine.inOut'});
+ $$('.pass').forEach((p,i)=>gsap.from(p,{x:i%2?200:-200,autoAlpha:0,scrollTrigger:{trigger:p,start:'top 90%'}}));}
+
+board({"colors": [["Azul cabina", "#0a3cff"], ["Naranja pista", "#ff6a2b"], ["Nube", "#dfe6ff"], ["Noche", "#0b1650"]], "type": "Unbounded ancha para destinos, Figtree para el itinerario.", "voice": "Abrochen el cinturón, hay donas."});
+</script>
+</body>
+</html>

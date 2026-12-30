@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ff48b0">
+<title>Tinta Dulce | Donatella, identidad</title>
+<style>:root:root{--d:'Bagel Fat One';--b:'Figtree Variable'}
+
+body{background:#fdfbff;color:#2441d6}
+.h{min-height:100svh;padding:4vw;display:grid;align-content:space-between;gap:1rem;position:relative;overflow:hidden}
+.h h1{font-size:clamp(3.4rem,min(17vw,26svh),15rem);line-height:.8;color:#2441d6;mix-blend-mode:multiply;position:relative;z-index:2}
+.h h1+h1{color:#ff48b0;margin-top:-.15em;text-align:right}
+.stage{position:relative;height:34svh}
+.disc{position:absolute;border-radius:50%;background:#ff48b0;width:min(60vw,34svh);aspect-ratio:1;left:50%;top:0;translate:-50% 0}
+.stage img{position:absolute;height:100%;width:100%;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.note{font-size:1.3rem;max-width:28ch;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.grid article{padding:1rem}.grid h2{font-size:1.5rem}}
+.grid article{padding:2rem;border:3px solid #2441d6;margin:-1.5px;text-align:center;position:relative}
+.grid article:nth-child(odd){background:#ff48b0;color:#fdfbff}
+.ink{position:relative;aspect-ratio:1}.ink img{width:100%;height:100%;filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply;transition:filter .3s}
+.grid article:hover img{filter:none;mix-blend-mode:normal}
+.grid h2{font-size:2.6rem}
+.zine{font:400 2.6rem/1 var(--d);text-align:center;color:#2441d6}.zine small{display:block;font-size:1rem}
+</style>
+</head>
+<body data-set="marcas" style="--logo-bg:#fdfbff;--logo-ink:#2441d6">
+<main>
+
+<section class="h"><h1 data-logo class="zine">tinta<br>dulce<small>por Donatella</small></h1>
+<div><h1>antojo</h1><h1>impreso</h1></div>
+<div class="stage"><div class="disc"></div><img class="cut" src="/img/cut/oreo.webp" alt="Dona Oreo"></div>
+<p class="note">Un fanzine de donas, tirado en dos tintas. Toca una página y vuelve el color.</p></section>
+<section class="grid" id="g"></section>
+</main>
+<script type="module">
+import '@fontsource/bagel-fat-one';
+import {$,$$,gsap,ScrollTrigger,FLAVORS,BRANCHES,DAY_NAMES,promos,branchLinks,mapsUrl,openOrder,reduced,cut,board} from '../kit.js';
+const F=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
+
+$('.h>h1[data-logo]').style.fontSize='2.2rem';$('.h>h1[data-logo]').style.textAlign='left';$('.h>h1[data-logo]').style.translate='none';
+$('#g').innerHTML=FLAVORS.map(f=>`<article><div class="ink">${cut(f)}</div><h2>${f.name}</h2><p>${f.line}</p></article>`).join('');
+if(!reduced){gsap.from('.disc',{scale:0,duration:1,ease:'elastic.out(1,.6)'});gsap.to('.stage img',{rotate:40,scrollTrigger:{trigger:'.h',start:'top top',end:'bottom top',scrub:true}});}
+
+board({"colors": [["Rosa", "#ff48b0"], ["Azul", "#2441d6"], ["Papel", "#fdfbff"], ["Sobreimpresión", "#241090"]], "type": "Bagel Fat One para gritar, Figtree para leer.", "voice": "Impreso con hambre."});
+</script>
+</body>
+</html>

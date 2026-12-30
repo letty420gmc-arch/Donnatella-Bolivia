@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#5a0f23">
+<title>Club Donatella | Donatella, identidad</title>
+<style>:root:root{--d:'Alfa Slab One';--b:'Figtree Variable'}
+
+body{background:#5a0f23;color:#fff3d6}
+.h{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3vw;padding:5vw}
+.h h1{font-size:clamp(3rem,8vw,7rem);color:#ffb81c}.h p{font-size:1.25rem;margin:1.2rem 0}
+.crest{width:min(46vw,200px);margin-bottom:1.5rem}
+.shirt{justify-self:center;width:min(86vw,520px);position:relative}
+.shirt svg{width:100%;display:block;filter:drop-shadow(0 30px 30px #0007)}
+.shirt .on{position:absolute;inset:24% 24% 14%;display:grid;justify-items:center;align-content:start;font:400 clamp(1.4rem,3vw,2.4rem) var(--d);color:#ffb81c;text-align:center}
+.shirt .on img{width:70%}
+.shirt .on b{font-weight:400;font-size:2em;color:#fff3d6}
+.join{background:#ffb81c;color:#5a0f23;padding:5rem 5vw;display:grid;gap:1.4rem;justify-items:center;text-align:center}
+.join h2{font-size:clamp(2.4rem,7vw,5rem)}
+.carnet{background:#fff3d6;border:5px solid #5a0f23;border-radius:22px;width:min(92vw,460px);display:grid;grid-template-columns:110px 1fr;gap:1rem;padding:1rem;text-align:left;align-items:center}
+.carnet input{font:400 1.5rem var(--d);width:100%;border:0;border-bottom:3px solid #5a0f23;background:none;color:#5a0f23}
+.cta{background:#5a0f23;color:#fff3d6}
+.pick{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.pick button{width:74px;height:74px;border-radius:50%;border:3px solid #5a0f23;background:#fff3d6;padding:6px;cursor:pointer}
+@media(max-width:820px){.h{grid-template-columns:1fr;text-align:center}.crest{margin-inline:auto}}
+</style>
+</head>
+<body data-set="marcas" style="--logo-bg:#5a0f23;--logo-ink:#fff3d6">
+<main>
+
+<section class="h"><div><div class="crest" data-logo><svg viewBox="0 0 200 230" role="img" aria-label="Escudo Club Donatella"><path d="M10 10h180v120c0 50-50 80-90 92-40-12-90-42-90-92Z" fill="#ffb81c" stroke="#fff3d6" stroke-width="8"/><circle cx="100" cy="105" r="50" fill="#5a0f23"/><circle cx="100" cy="105" r="18" fill="#ffb81c"/><text x="100" y="42" text-anchor="middle" font-size="25" fill="#5a0f23" font-family="Alfa Slab One">CLUB</text><text x="100" y="190" text-anchor="middle" font-size="21" fill="#5a0f23" font-family="Alfa Slab One">DONATELLA</text></svg></div>
+<h1>Hinchas del antojo</h1><p>Elige tu sabor y ponte la camiseta.</p></div>
+<div class="shirt"><svg viewBox="0 0 400 420"><path fill="#7d1733" stroke="#ffb81c" stroke-width="8" d="M130 20 40 60 6 170l66 26 18-40v244h220V156l18 40 66-26-34-110-90-40q-70 55-140 0Z"/></svg><div class="on">DONATELLA<img class="cut" id="sh" src="/img/cut/oreo.webp" alt=""><b id="sn">Oreo</b></div></div></section>
+<section class="join"><h2>Tu carnet de socio</h2><div class="pick" id="pk"></div><div class="carnet"><img class="cut" id="ci" src="/img/cut/oreo.webp" alt=""><label>Nombre<input id="nm" maxlength="18" placeholder="Tu nombre"></label></div><button class="cta" id="go">Debutar con mi pedido</button></section>
+</main>
+<script type="module">
+import '@fontsource/alfa-slab-one';
+import {$,$$,gsap,ScrollTrigger,FLAVORS,BRANCHES,DAY_NAMES,promos,branchLinks,mapsUrl,openOrder,reduced,cut,board} from '../kit.js';
+const F=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
+
+let cur=F.oreo;$('#pk').innerHTML=FLAVORS.map(f=>`<button aria-label="${f.name}">${cut(f)}</button>`).join('');
+$$('#pk button').forEach((b,i)=>b.onclick=()=>{cur=FLAVORS[i];['#sh','#ci'].forEach(s=>$(s).src=`/img/cut/${cur.img}.webp`);$('#sn').textContent=cur.name.split(' ')[0];if(!reduced)gsap.fromTo('.carnet,.shirt',{rotate:-5},{rotate:0,duration:.8,ease:'elastic.out(1,.35)'});});
+$('#go').onclick=()=>openOrder('remix',`Socio: ${$('#nm').value||'nuevo'}, sabor ${cur.name}`);
+if(!reduced)gsap.from('.shirt',{rotationY:180,duration:1.2,ease:'power3.out'});
+
+board({"colors": [["Guindo", "#5a0f23"], ["Oro", "#ffb81c"], ["Hueso", "#fff3d6"], ["Camiseta", "#7d1733"]], "type": "Alfa Slab One de tribuna, Figtree para el reglamento.", "voice": "Vamos, Dona."});
+</script>
+</body>
+</html>

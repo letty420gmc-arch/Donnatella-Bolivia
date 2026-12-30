@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#e63329">
+<title>Círculo y Caja | Donatella, identidad</title>
+<style>:root:root{--d:'Unbounded';--b:'Figtree Variable'}
+
+body{background:#f7f7f7;color:#111}
+.h{min-height:100svh;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,minmax(0,1fr))}
+.c{position:relative;display:grid;place-items:center;overflow:hidden;min-height:0}
+.r{background:#e63329}.b{background:#1f4fd8}.y{background:#ffc400}.k{background:#111;color:#fff}
+.c img{width:86%;max-height:92%}
+.circ{width:100%;height:100%;border-radius:50%;background:#e63329}
+.q{width:100%;height:100%;border-radius:100% 0 0 0;background:#1f4fd8}
+.tri{width:100%;height:100%;background:#ffc400;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.head{grid-column:span 2;padding:3vw;display:block;align-content:center}
+.head h1{font-size:clamp(1.9rem,5.4vw,5.4rem);line-height:1.05}
+.mark{display:flex;align-items:center;gap:.6rem;font:400 1.3rem/1 var(--d);justify-content:center}
+.mark i{width:28px;height:28px}.mark i:nth-child(1){border-radius:50%;background:#e63329}.mark i:nth-child(2){background:#1f4fd8}.mark i:nth-child(3){background:#ffc400;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.sys{grid-template-columns:1fr 1fr}.sys button{font-size:1rem;padding:.8rem}}
+.sys button{border:0;aspect-ratio:1;cursor:pointer;display:grid;place-content:center;justify-items:center;gap:.6rem;font:400 1.6rem var(--d);color:inherit;padding:2rem}
+.sys img{width:64%}
+@media(max-width:760px){.h{grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-auto-rows:44vw}.head{grid-column:span 2;grid-row:span 2}}
+</style>
+</head>
+<body data-set="marcas" style="--logo-bg:#f7f7f7;--logo-ink:#111">
+<main>
+
+<section class="h">
+<div class="c head"><div class="mark" data-logo><i></i><i></i><i></i><span>Donatella</span></div><h1 style="margin-top:2rem">Redondo por diseño.</h1></div>
+<div class="c b"><img class="cut" src="/img/cut/oreo.webp" alt=""></div><div class="c"><div class="circ"></div></div>
+<div class="c y"><img class="cut" src="/img/cut/dulce.webp" alt=""></div><div class="c"><div class="q"></div></div><div class="c k"><img class="cut" src="/img/cut/choco.webp" alt=""></div><div class="c r"><img class="cut" src="/img/cut/coco.webp" alt=""></div>
+<div class="c"><div class="tri"></div></div><div class="c r"><img class="cut" src="/img/cut/mora.webp" alt=""></div><div class="c b"><div class="circ" style="background:#ffc400;width:80%;height:80%"></div></div><div class="c y"><img class="cut" src="/img/cut/helado.webp" alt=""></div></section>
+<section class="sys" id="s"></section>
+</main>
+<script type="module">
+import '@fontsource/unbounded';
+import {$,$$,gsap,ScrollTrigger,FLAVORS,BRANCHES,DAY_NAMES,promos,branchLinks,mapsUrl,openOrder,reduced,cut,board} from '../kit.js';
+const F=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
+
+$('#s').innerHTML=FLAVORS.map((f,i)=>`<button class="${['r','y','b','k','b','r'][i]}" ${['r','b','k'].includes(['r','y','b','k','b','r'][i])?'style="color:#fff"':''}>${cut(f)}${f.name}</button>`).join('');
+$$('#s button').forEach((b,i)=>b.onclick=()=>openOrder('remix','Quiero '+FLAVORS[i].name));
+if(!reduced){gsap.from('.h .c:not(.head)>*',{scale:0,rotate:-90,stagger:.07,ease:'back.out(1.6)',duration:.7});
+ setInterval(()=>{const s=$$('.circ,.q,.tri');gsap.to(s[Math.floor(Math.random()*s.length)],{rotate:'+=90',duration:.8,ease:'power3.inOut'});},1100);}
+
+board({"colors": [["Rojo", "#e63329"], ["Azul", "#1f4fd8"], ["Amarillo", "#ffc400"], ["Negro", "#111111"]], "type": "Unbounded redonda para titulares, Figtree para texto.", "voice": "Tres formas, seis antojos."});
+</script>
+</body>
+</html>

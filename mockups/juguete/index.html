@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#8b2cff">
+<title>Colección Donatella | Donatella, identidad</title>
+<style>:root:root{--d:'Bungee';--b:'Figtree Variable'}
+
+body{background:#8b2cff;color:#fff}
+.h{min-height:100svh;display:grid;grid-template-columns:1fr auto;gap:4vw;align-items:center;padding:5vw;max-width:1200px;margin:auto}
+.mark{font:400 clamp(1.6rem,3vw,2.4rem)/1 var(--d);color:#c8ff2e}
+.h h1{font-size:clamp(2.6rem,6.5vw,6rem);margin:1.2rem 0}
+.pack{width:min(78vw,340px);background:#c8ff2e;color:#2a0660;border-radius:22px;padding:1rem;display:grid;gap:.8rem;justify-items:center;position:relative;box-shadow:0 30px 40px #0006;transform-style:preserve-3d;margin:0}
+.pack .hole{width:80px;height:18px;border-radius:20px;background:#8b2cff}
+.pack h2{font-size:1.7rem;text-align:center}
+.blister{width:100%;aspect-ratio:1;border-radius:46% 46% 30px 30px;background:linear-gradient(135deg,#fff 0,#ffffffb0 35%,#d9c2ff 100%);border:3px solid #fff;display:grid;place-items:center;position:relative;overflow:hidden}
+.blister::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#0000 30%,#fff9 38%,#0000 46%);background-position:var(--g,0) 0}
+.blister img{width:86%}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;padding:5rem 5vw;background:#2a0660}
+.wall .pack{width:100%;cursor:pointer;border:0;font:inherit}
+.wall .pack:hover{rotate:-2deg}
+.cta{background:#c8ff2e;color:#2a0660}
+@media(max-width:820px){.h{grid-template-columns:1fr;text-align:center;justify-items:center}.wall{grid-template-columns:1fr 1fr;gap:.8rem}.wall h2{font-size:1rem}}
+</style>
+</head>
+<body data-set="marcas" style="--logo-bg:#8b2cff;--logo-ink:#fff">
+<main>
+
+<section class="h"><div><div class="mark" data-logo>DONATELLA<br>COLECCIÓN</div><h1>Seis para coleccionar</h1><p>Edición comestible. Recomendado abrir de inmediato.</p></div>
+<figure class="pack" id="hero"><div class="hole"></div><div class="blister"><img class="cut" src="/img/cut/helado.webp" alt=""></div><h2>Donut helado</h2></figure></section>
+<section class="wall" id="w"></section>
+</main>
+<script type="module">
+import '@fontsource/bungee';
+import {$,$$,gsap,ScrollTrigger,FLAVORS,BRANCHES,DAY_NAMES,promos,branchLinks,mapsUrl,openOrder,reduced,cut,board} from '../kit.js';
+const F=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
+
+$('#w').innerHTML=FLAVORS.map(f=>`<button class="pack"><span class="hole"></span><span class="blister">${cut(f)}</span><h2>${f.name}</h2><span>${f.line}</span></button>`).join('');
+$$('.wall .pack').forEach((b,i)=>b.onclick=()=>openOrder('remix','Coleccionar '+FLAVORS[i].name));
+const h=$('#hero');addEventListener('pointermove',e=>gsap.to(h,{rotationY:(e.clientX/innerWidth-.5)*30,rotationX:-(e.clientY/innerHeight-.5)*20,transformPerspective:900,duration:.5}));
+if(!reduced){gsap.from(h,{rotationY:360,scale:.3,duration:1.3,ease:'back.out(1.4)'});gsap.fromTo('#hero .blister',{'--g':'-400px'},{'--g':'400px',duration:2,repeat:-1,repeatDelay:1.2});
+ gsap.from('.wall .pack',{y:120,autoAlpha:0,stagger:.08,scrollTrigger:{trigger:'.wall',start:'top 80%'}});}
+
+board({"colors": [["Violeta", "#8b2cff"], ["Lima", "#c8ff2e"], ["Fondo", "#2a0660"], ["Plástico", "#d9c2ff"]], "type": "Bungee de juguetería, Figtree en la letra chica.", "voice": "No apta para guardar en caja."});
+</script>
+</body>
+</html>

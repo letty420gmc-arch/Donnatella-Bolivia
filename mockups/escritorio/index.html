@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#3fc9ff">
+<title>DonaOS | Donatella, identidad</title>
+<style>:root:root{--d:'Pixelify Sans';--b:'Figtree Variable'}
+
+body{background:#3fc9ff;color:#161050}
+.desk{min-height:100svh;position:relative;padding:1rem 1rem 5rem;background:linear-gradient(#3fc9ff,#b9f0ff 62%,#7ee06a 62%,#3fbf4a);overflow:hidden}
+.w{position:absolute;background:#f3f1ff;border:3px solid #161050;border-radius:12px;box-shadow:8px 8px 0 #16105055;overflow:hidden;width:min(300px,78vw)}
+.w header{background:#ff5fc0;color:#fff;font:400 1.15rem var(--d);padding:.4rem .7rem;display:flex;justify-content:space-between;cursor:grab;touch-action:none;border-bottom:3px solid #161050}
+.w header button{font:400 1rem var(--d);width:30px;height:30px;border:2px solid #161050;background:#fff;border-radius:6px;cursor:pointer}
+.w .in{padding:1rem;text-align:center;display:grid;gap:.6rem;justify-items:center}
+.w img{width:80%}
+.logo{font:400 clamp(2.6rem,6vw,4.6rem)/.9 var(--d);color:#fff;text-shadow:4px 4px 0 #161050;text-align:center}
+.icons{display:flex;gap:1rem;flex-wrap:wrap;position:absolute;bottom:4.2rem;left:1rem;right:1rem;justify-content:center}
+.icons button{background:none;border:0;display:grid;justify-items:center;width:92px;cursor:pointer;font:400 1rem var(--d);color:#161050}
+.icons img{width:64px}
+.cta{background:#161050;color:#fff;border-radius:8px;font-family:var(--d)}
+</style>
+</head>
+<body data-set="marcas" style="--logo-bg:#3fc9ff;--logo-ink:#161050">
+<main>
+
+<section class="desk" id="desk"><h1 class="logo" data-logo>DonaOS<br><span style="font-size:.4em">de Donatella</span></h1><div class="icons" id="icons"></div></section>
+</main>
+<script type="module">
+import '@fontsource/pixelify-sans';
+import {$,$$,gsap,ScrollTrigger,FLAVORS,BRANCHES,DAY_NAMES,promos,branchLinks,mapsUrl,openOrder,reduced,cut,board} from '../kit.js';
+const F=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
+
+const desk=$('#desk'),small=innerWidth<700;let z=5;
+function win(title,html,x,y){const w=document.createElement('div');w.className='w';w.style.cssText=`left:${x}%;top:${y}px;z-index:${++z}`;w.innerHTML=`<header><span>${title}</span><button aria-label="Cerrar">x</button></header><div class="in">${html}</div>`;desk.append(w);
+ const h=$('header',w);let o;h.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;w.style.zIndex=++z;o={x:e.clientX-(+gsap.getProperty(w,'x')),y:e.clientY-(+gsap.getProperty(w,'y'))};h.setPointerCapture(e.pointerId);};h.onpointermove=e=>o&&gsap.set(w,{x:e.clientX-o.x,y:e.clientY-o.y});h.onpointerup=()=>o=null;
+ $('button',w).onclick=()=>w.remove();if(!reduced)gsap.from(w,{scale:.3,autoAlpha:0,duration:.4,ease:'back.out(2)'});return w;}
+const open=(f,x,y)=>{const w=win(f.name+'.png',`${cut(f)}<p>${f.line}</p><button class="cta">Pedir</button>`,x,y);$('.cta',w).onclick=()=>openOrder('remix','Quiero '+f.name);};
+open(F.helado,small?4:6,small?170:150);open(F.oreo,small?16:70,small?330:120);if(!small)open(F.dulce,38,260);
+$('#icons').innerHTML=FLAVORS.map(f=>`<button>${cut(f)}${f.name.split(' ')[0]}</button>`).join('');
+$$('#icons button').forEach((b,i)=>b.onclick=()=>open(FLAVORS[i],8+Math.random()*(small?12:60),150+Math.random()*180));
+
+board({"colors": [["Cielo", "#3fc9ff"], ["Barra rosa", "#ff5fc0"], ["Pasto", "#3fbf4a"], ["Sistema", "#161050"]], "type": "Pixelify Sans en ventanas, Figtree en el texto.", "voice": "Instalando antojo, no apagar."});
+</script>
+</body>
+</html>

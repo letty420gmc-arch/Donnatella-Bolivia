@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b6e4f">
+<title>La Lotería | Donatella, identidad</title>
+<style>:root:root{--d:'Alfa Slab One';--b:'Figtree Variable'}
+
+body{background:#0b6e4f;color:#fff}
+.h{text-align:center;padding:5rem 4vw 2rem}
+.logo{display:inline-block;background:#ffcb05;color:#b3122b;border:6px double #b3122b;border-radius:14px;padding:.6rem 1.6rem;font:400 clamp(2rem,7vw,5rem)/1 var(--d);rotate:-2deg}
+.h p{font-size:1.2rem;margin-top:1.6rem}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.6rem,2vw,1.6rem);max-width:980px;margin:0 auto;padding:1rem 4vw 4rem;perspective:1400px}
+.card{aspect-ratio:2/3;border:0;background:none;padding:0;cursor:pointer;position:relative;transform-style:preserve-3d;color:inherit;font:inherit}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;border:clamp(4px,.8vw,10px) solid #fff;overflow:hidden;box-shadow:0 14px 26px #0006}
+.front{background:#ffcb05;display:grid;grid-template-rows:1fr auto;color:#b3122b}
+.front img{width:100%;height:100%;min-height:0;padding:6%}
+.front b{font:400 clamp(.9rem,2.6vw,2rem)/1.05 var(--d);background:#b3122b;color:#ffcb05;padding:.5rem .2rem;font-weight:400}
+.back{transform:rotateY(180deg);background:#b3122b;display:grid;place-content:center;padding:8%;gap:.8rem;font-size:clamp(.75rem,1.7vw,1.1rem);font-weight:700}
+.cta{background:#ffcb05;color:#3a0a10}
+.sing{text-align:center;padding:2rem 4vw 5rem}.sing h2{font-size:clamp(2.4rem,7vw,5rem);color:#ffcb05;min-height:2.2em}
+@media(max-width:600px){.deck{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body data-set="marcas" style="--logo-bg:#0b6e4f;--logo-ink:#fff">
+<main>
+
+<section class="h"><h1 class="logo" data-logo>La Lotería<br>Donatella</h1><p>Voltea una carta. O deja que te la canten.</p></section>
+<section class="deck" id="deck"></section>
+<section class="sing"><h2 id="call" aria-live="polite">¿Lista la suerte?</h2><button class="cta" id="draw">Cantar una carta</button></section>
+</main>
+<script type="module">
+import '@fontsource/alfa-slab-one';
+import {$,$$,gsap,ScrollTrigger,FLAVORS,BRANCHES,DAY_NAMES,promos,branchLinks,mapsUrl,openOrder,reduced,cut,board} from '../kit.js';
+const F=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
+
+$('.h .logo').dataset.logo='';
+$('#deck').innerHTML=FLAVORS.map(f=>`<button class="card" aria-label="Carta ${f.name}"><span class="face front">${cut(f)}<b>La ${f.name==='Oreo'?'Oreo':f.name}</b></span><span class="face back">${f.text}<br>${f.line}</span></button>`).join('');
+const cards=$$('.card'),flip=c=>{const on=!c.classList.toggle('on')?0:180;gsap.to(c,{rotateY:on,duration:reduced?0:.7,ease:'back.out(1.4)'});};
+cards.forEach(c=>c.onclick=()=>flip(c));
+$('#draw').onclick=()=>{const i=Math.floor(Math.random()*6);cards.forEach((c,k)=>{if(c.classList.contains('on')!==(k===i))flip(c);});$('#call').textContent=`¡Salió ${FLAVORS[i].name}!`;};
+if(!reduced)gsap.from('.card',{y:200,rotate:(i)=>i%2?20:-20,autoAlpha:0,stagger:.09,ease:'back.out(1.5)',duration:.8});
+
+board({"colors": [["Verde mesa", "#0b6e4f"], ["Amarillo", "#ffcb05"], ["Rojo carta", "#b3122b"], ["Blanco", "#ffffff"]], "type": "Alfa Slab One para las cartas, Figtree para las reglas.", "voice": "Se canta y se come."});
+</script>
+</body>
+</html>

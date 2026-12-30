@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#14063a">
+<title>Lluvia de Donas | Donatella, identidad</title>
+<style>:root:root{--d:'Pixelify Sans';--b:'Pixelify Sans'}
+
+body{background:#14063a;color:#fff;font-size:1.15rem}
+.h{height:100svh;display:grid;grid-template-rows:auto 1fr;padding:1rem;gap:.8rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:760px;width:100%;margin:auto}
+.mark{font:400 clamp(1.8rem,5vw,3rem)/.95 var(--d);color:#ff4fd8;text-shadow:3px 3px 0 #00e5ff}
+.score{font-size:1.6rem;color:#ffe600;text-align:right}
+.cab{position:relative;max-width:760px;width:100%;margin:auto;height:100%;border:6px solid #00e5ff;border-radius:18px;overflow:hidden;background:#1f0b55;touch-action:none;cursor:ew-resize;min-height:0}
+canvas{width:100%;height:100%;display:block}
+.start{position:absolute;inset:0;display:grid;place-content:center;gap:1rem;justify-items:center;text-align:center;padding:1rem;background:#14063a55;text-shadow:0 3px 0 #14063a}
+.start h1{font-size:clamp(2.6rem,8vw,5rem);color:#ffe600}
+.cta{background:#ff4fd8;color:#14063a;border-radius:6px;box-shadow:6px 6px 0 #00e5ff;font:400 1.5rem var(--d)}
+</style>
+</head>
+<body data-set="marcas" style="--logo-bg:#14063a;--logo-ink:#fff">
+<main>
+
+<section class="h"><div class="top"><div class="mark" data-logo>LLUVIA<br>DE DONAS</div><p class="score">Caja <b id="s">0</b>/6<br>Tiempo <b id="t">20</b></p></div>
+<div class="cab" id="cab"><canvas id="c"></canvas><div class="start" id="start"><h1 id="msg">Llena tu caja</h1><p>Mueve el dedo, el mouse o las flechas.</p><button class="cta" id="play">Jugar</button><button class="cta" id="buy" data-order="remix">Pedir de verdad</button></div></div></section>
+</main>
+<script type="module">
+import '@fontsource/pixelify-sans';
+import {$,$$,gsap,ScrollTrigger,FLAVORS,BRANCHES,DAY_NAMES,promos,branchLinks,mapsUrl,openOrder,reduced,cut,board} from '../kit.js';
+const F=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
+
+const c=$('#c'),x=c.getContext('2d'),imgs=FLAVORS.map(f=>Object.assign(new Image(),{src:`/img/cut/${f.img}.webp`}));
+let W,H,px=.5,drops=[],score=0,left=20,run=false,last=0,next=0,got=[];
+const size=()=>{const r=c.getBoundingClientRect();W=c.width=r.width*devicePixelRatio;H=c.height=r.height*devicePixelRatio;draw();};
+function draw(){x.clearRect(0,0,W,H);const s=W*.17;drops.forEach(d=>x.drawImage(imgs[d.i],d.x*W-s/2,d.y*H-s/2,s,s));const bw=W*.26,bx=px*W-bw/2,by=H-bw*.55;x.fillStyle='#ff4fd8';x.fillRect(bx,by,bw,bw*.45);x.fillStyle='#fff';x.fillRect(bx,by,bw,bw*.08);x.fillStyle='#14063a';x.font=`${bw*.17}px 'Pixelify Sans'`;x.textAlign='center';x.fillText('DONATELLA',px*W,by+bw*.3);}
+function loop(t){if(!run)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;left-=dt;next-=dt;if(next<0){next=.6;drops.push({i:Math.floor(Math.random()*6),x:.1+Math.random()*.8,y:-.1,v:.35+Math.random()*.25});}
+ drops.forEach(d=>d.y+=d.v*dt);drops=drops.filter(d=>{if(d.y>.88&&d.y<.97&&Math.abs(d.x-px)<.16){score++;got.push(FLAVORS[d.i].name);return false;}return d.y<1.15;});
+ $('#s').textContent=score;$('#t').textContent=Math.max(0,Math.ceil(left));draw();
+ if(score>=6||left<=0){run=false;$('#start').hidden=false;$('#start').style.display='grid';$('#msg').textContent=score>=6?'¡Caja llena!':`Atrapaste ${score}`;$('#play').textContent='Otra vez';$('#buy').onclick=()=>{};return;}requestAnimationFrame(loop);}
+$('#play').onclick=()=>{score=0;left=20;drops=[];got=[];run=true;$('#start').style.display='none';last=performance.now();requestAnimationFrame(loop);};
+$('#cab').onpointermove=$('#cab').onpointerdown=e=>{const r=c.getBoundingClientRect();px=Math.min(.87,Math.max(.13,(e.clientX-r.left)/r.width));if(!run)draw();};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')px=Math.max(.13,px-.07);if(e.key==='ArrowRight')px=Math.min(.87,px+.07);});
+drops=[0,3,5,1].map((i,k)=>({i,x:[.18,.78,.3,.7][k],y:[.12,.2,.72,.62][k],v:.4}));imgs.forEach(im=>im.onload=draw);addEventListener('resize',size);size();
+
+board({"colors": [["Noche", "#14063a"], ["Rosa neón", "#ff4fd8"], ["Cian", "#00e5ff"], ["Moneda", "#ffe600"]], "type": "Pixelify Sans en todo.", "voice": "Insertar antojo para continuar."});
+</script>
+</body>
+</html>

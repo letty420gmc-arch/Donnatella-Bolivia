@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#c8102e">
+<title>Correo Dulce | Donatella, identidad</title>
+<style>:root:root{--d:'DM Serif Display';--b:'Figtree Variable'}
+
+body{background:#1d3f8f;color:#fff}
+.h{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:2rem;padding:4rem 4vw}
+.env{width:min(94vw,860px);aspect-ratio:8/5;background:#fffdf7;color:#1d3f8f;border:14px solid transparent;border-image:repeating-linear-gradient(135deg,#c8102e 0 18px,#fffdf7 18px 30px,#1d3f8f 30px 48px,#fffdf7 48px 60px) 14;box-shadow:0 30px 60px #0007;position:relative;padding:4%}
+.mark{font:400 clamp(1.3rem,3.6vw,2.6rem)/1 var(--d)}
+.hand{font:400 clamp(1.4rem,4.5vw,3.2rem)/1.15 'Caveat',cursive;position:absolute;bottom:10%;left:10%;right:8%}
+.stamp{background:#ff8fb8;padding:8px;width:clamp(90px,19vw,170px);border:7px dotted #fffdf7;text-align:center;color:#3a0a2a;font:400 clamp(.8rem,1.8vw,1.1rem) var(--d)}
+.stamp img{width:100%;background:#ffe3ee}
+.env>.stamp{position:absolute;top:6%;right:5%;rotate:4deg}
+.mail{position:absolute;top:8%;right:26%;width:clamp(70px,14vw,130px);fill:none;stroke:#c8102e;stroke-width:3;opacity:.85;rotate:-12deg}
+.sheet{background:#fffdf7;color:#1d3f8f;padding:5rem 4vw;text-align:center}
+.sheet h2{font-size:clamp(2.4rem,6vw,4.5rem);margin-bottom:2rem}
+.stamps{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem}
+.stamps button{border:0;cursor:pointer;rotate:-2deg}.stamps button:nth-child(even){rotate:3deg}
+.send{padding:5rem 4vw;display:grid;gap:1rem;justify-items:center}
+.send textarea{width:min(92vw,560px);min-height:200px;background:repeating-linear-gradient(#fffdf7 0 39px,#9fb4e0 39px 40px);border:0;border-radius:8px;font:400 1.8rem/40px 'Caveat',cursive;padding:0 1.2rem;color:#1d3f8f}
+.cta{background:#c8102e;color:#fff}
+</style>
+</head>
+<body data-set="marcas" style="--logo-bg:#fffdf7;--logo-ink:#1d3f8f">
+<main>
+
+<section class="h"><div class="env"><div class="mark" data-logo>Correo Dulce<br><small style="font:700 .8rem var(--b)">Donatella, Santa Cruz</small></div><svg class="mail" viewBox="0 0 120 80"><circle cx="40" cy="40" r="32"/><circle cx="40" cy="40" r="24"/><path d="M60 24q15-8 30 0t28 0M64 40q14-8 28 0t26 0M60 56q15-8 30 0t28 0"/></svg>
+<div class="stamp"><img class="cut" src="/img/cut/dulce.webp" alt="">Dulce de leche</div><p class="hand" id="hand">Para: quien se merece algo rico hoy</p></div></section>
+<section class="sheet"><h2>Elige tu estampilla</h2><div class="stamps" id="st"></div></section>
+<section class="send"><h2>Escribe la postal</h2><textarea id="msg" maxlength="160" aria-label="Tu mensaje">Te mando algo dulce.</textarea><button class="cta" id="go">Enviar con donas</button></section>
+</main>
+<script type="module">
+import '@fontsource/dm-serif-display';import '@fontsource/caveat';
+import {$,$$,gsap,ScrollTrigger,FLAVORS,BRANCHES,DAY_NAMES,promos,branchLinks,mapsUrl,openOrder,reduced,cut,board} from '../kit.js';
+const F=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
+
+let cur=F.dulce;$('#st').innerHTML=FLAVORS.map(f=>`<button class="stamp">${cut(f)}${f.name}</button>`).join('');
+$$('#st button').forEach((b,i)=>b.onclick=()=>{cur=FLAVORS[i];const s=$('.env .stamp');s.innerHTML=`${cut(cur)}${cur.name}`;$('.env').scrollIntoView({behavior:'smooth',block:'center'});if(!reduced)gsap.fromTo(s,{scale:2.4,rotate:-30},{scale:1,rotate:4,duration:.5,delay:.5,ease:'power4.in'});});
+$('#go').onclick=()=>openOrder('remix',`Postal (${cur.name}): ${$('#msg').value}`);
+if(!reduced){gsap.from('.env',{y:innerHeight,rotate:-20,duration:1.1,ease:'power3.out'});gsap.from('.env>.stamp',{scale:3,autoAlpha:0,delay:1,duration:.35,ease:'power4.in'});gsap.from('#hand',{clipPath:'inset(0 100% 0 0)',delay:1.3,duration:1.6,ease:'none'});}
+
+board({"colors": [["Azul correo", "#1d3f8f"], ["Rojo sello", "#c8102e"], ["Sobre", "#fffdf7"], ["Estampilla", "#ff8fb8"]], "type": "DM Serif Display en membretes, Caveat a mano.", "voice": "Entrega con migas."});
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffd100">
+<title>Línea D | Donatella, identidad</title>
+<style>:root:root{--d:'Barlow Condensed';--b:'Barlow Condensed'}
+
+body{background:#ffd100;color:#101418;font-size:1.25rem}
+h1,h2,h3{font-weight:400;text-transform:none}
+.h{min-height:100svh;padding:5vw;display:grid;align-content:center;gap:2rem}
+.roundel{display:flex;align-items:center;gap:1rem;justify-content:center;font:400 2.6rem/.9 var(--d);text-align:left}
+.roundel i{font-style:normal;width:2em;aspect-ratio:1;border-radius:50%;background:#101418;color:#ffd100;display:grid;place-items:center;font-size:1.3em;border:.18em solid #e4002b}
+.h h1{font-size:clamp(4rem,15vw,13rem);line-height:.85}
+.sign{background:#101418;color:#fff;border-radius:18px;padding:1.2rem 1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:clamp(1.4rem,3vw,2.4rem);align-items:center}
+.sign b{color:#ffd100;font-weight:400}
+.bus{width:min(100%,700px)}
+.map{background:#fff;padding:5rem 6vw}
+.map h2{font-size:clamp(3rem,8vw,6rem);margin-bottom:2rem}
+.route{list-style:none;margin:0;padding:0;position:relative}
+.route::before{content:'';position:absolute;left:19px;top:10px;bottom:10px;width:14px;background:#eadfe4;border-radius:9px}
+.route .fill{position:absolute;left:19px;top:10px;width:14px;height:calc(100% - 20px);background:#e4002b;border-radius:9px;transform-origin:top;list-style:none}
+.route li.s{display:flex;gap:1.6rem;align-items:center;padding:1.3rem 0;position:relative}
+.route li.s::before{content:'';width:52px;height:52px;border-radius:50%;background:#fff;border:10px solid #101418;flex:none}
+.route a{font:400 clamp(2rem,5vw,3.6rem)/1 var(--d);text-decoration:none}
+.route img{width:clamp(70px,11vw,130px);margin-left:auto}
+.ticket{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;padding:5rem 6vw}
+.ticket button{background:#101418;color:#fff;border:0;border-radius:14px;padding:1.4rem;font:400 2rem var(--d);cursor:pointer;text-align:left;border-top:14px solid #e4002b}
+.ticket b{display:block;font-size:4rem;color:#ffd100;font-weight:400}
+</style>
+</head>
+<body data-set="marcas" style="--logo-bg:#ffd100;--logo-ink:#101418">
+<main>
+
+<section class="h"><div class="roundel" data-logo><i>D</i><span>Línea<br>Donatella</span></div>
+<h1>Próxima parada: antojo.</h1>
+<div class="sign"><span>Sube en tu sucursal</span><b id="next">Fidalga 3er anillo</b></div></section>
+<section class="map"><h2>Recorrido</h2><ul class="route" id="route"><li class="fill"></li></ul></section>
+<section class="ticket" id="t"></section>
+</main>
+<script type="module">
+import '@fontsource/barlow-condensed';
+import {$,$$,gsap,ScrollTrigger,FLAVORS,BRANCHES,DAY_NAMES,promos,branchLinks,mapsUrl,openOrder,reduced,cut,board} from '../kit.js';
+const F=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
+
+$('#route').insertAdjacentHTML('beforeend',BRANCHES.map((b,i)=>`<li class="s"><a href="${mapsUrl(b)}" target="_blank" rel="noopener">${b.name}</a>${cut(FLAVORS[i])}</li>`).join(''));
+$('#t').innerHTML=promos().map(p=>`<button data-order="${p.id}">${p.name}<b>${p.price} Bs</b>Sale los ${DAY_NAMES[p.day]}</button>`).join('');
+let i=0;setInterval(()=>{i=(i+1)%BRANCHES.length;$('#next').textContent=BRANCHES[i].name;},2200);
+if(!reduced){gsap.from('.route .fill',{scaleY:0,ease:'none',scrollTrigger:{trigger:'.route',start:'top 75%',end:'bottom 60%',scrub:true}});gsap.from('.h h1',{x:-innerWidth,duration:1.1,ease:'power4.out'});}
+
+board({"colors": [["Amarillo parada", "#ffd100"], ["Negro asfalto", "#101418"], ["Rojo línea", "#e4002b"], ["Blanco", "#ffffff"]], "type": "Barlow Condensed, como un buen letrero.", "voice": "Bájate con caja."});
+</script>
+</body>
+</html>

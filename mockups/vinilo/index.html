@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ff5b14">
+<title>Donatella Records | Donatella, identidad</title>
+<style>:root:root{--d:'Archivo Black';--b:'Figtree Variable'}
+
+body{background:#ff5b14;color:#1c0d05}
+.h{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:4vw;gap:3vw}
+.mark{font:400 clamp(2.4rem,5.4vw,4.4rem)/1.1 'Monoton',cursive;text-align:center;color:#fff}
+.h h1{font-size:clamp(3rem,7vw,6.5rem);margin:1.2rem 0}
+.deck{justify-self:center;width:min(90vw,600px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 3px,#222 3px 6px);display:grid;place-items:center;box-shadow:0 30px 60px #0007;position:relative}
+.label{width:62%;aspect-ratio:1;border-radius:50%;background:#ffd6b0;display:grid;place-items:center}
+.label img{width:100%}
+.tracks{background:#1c0d05;color:#ffe9d6;padding:5rem 5vw}
+.tracks h2{font-size:clamp(2.4rem,6vw,5rem);margin-bottom:1.5rem;color:#ff5b14}
+.t{display:flex;align-items:center;gap:1rem;width:100%;background:none;border:0;border-bottom:2px solid #ffe9d633;color:inherit;padding:1rem 0;cursor:pointer;text-align:left;font:400 clamp(1.3rem,3.4vw,2.6rem) var(--d)}
+.t img{width:74px}.t small{font:600 .95rem var(--b);margin-left:auto;text-align:right;max-width:22ch}
+.t[aria-current=true]{color:#ff5b14}
+.eq{display:flex;gap:5px;align-items:flex-end;height:60px;margin-top:1.4rem}.eq i{width:10px;background:#1c0d05;height:100%;transform-origin:bottom}
+.cta{background:#1c0d05;color:#ffe9d6}
+@media(max-width:820px){.h{grid-template-columns:1fr;text-align:center}.eq{justify-content:center}}
+</style>
+</head>
+<body data-set="marcas" style="--logo-bg:#ff5b14;--logo-ink:#1c0d05">
+<main>
+
+<section class="h"><div><div class="mark" data-logo>Donatella<br>Records</div><h1 id="n">Lado A: Oreo</h1><p id="l">Crujiente por fuera, cremosa por dentro.</p><div class="eq">${'<i></i>'.repeat(14)}</div><p style="margin-top:1.4rem"><button class="cta" id="go">Pedir este tema</button></p></div>
+<div class="deck" id="deck"><div class="label"><img class="cut" id="img" src="/img/cut/oreo.webp" alt=""></div></div></section>
+<section class="tracks"><h2>La lista</h2><div id="t"></div></section>
+</main>
+<script type="module">
+import '@fontsource/monoton';import '@fontsource/archivo-black';
+import {$,$$,gsap,ScrollTrigger,FLAVORS,BRANCHES,DAY_NAMES,promos,branchLinks,mapsUrl,openOrder,reduced,cut,board} from '../kit.js';
+const F=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
+
+$('.eq').innerHTML='<i></i>'.repeat(14);let cur=0;
+$('#t').innerHTML=FLAVORS.map(f=>`<button class="t">${cut(f)}<span>${f.name}</span><small>${f.line}</small></button>`).join('');
+const spin=reduced?null:gsap.to('#deck',{rotate:360,duration:7,repeat:-1,ease:'none'});
+if(!reduced)$$('.eq i').forEach(b=>gsap.fromTo(b,{scaleY:.15},{scaleY:()=>.3+Math.random()*.7,duration:()=>.2+Math.random()*.4,repeat:-1,yoyo:true,ease:'sine.inOut'}));
+$$('.t').forEach((b,i)=>b.onclick=()=>{cur=i;const f=FLAVORS[i];$$('.t').forEach(x=>x.setAttribute('aria-current',x===b));$('#n').textContent='Suena: '+f.name;$('#l').textContent=f.line;$('#img').src=`/img/cut/${f.img}.webp`;$('.h').scrollIntoView({behavior:'smooth'});spin&&gsap.fromTo(spin,{timeScale:8},{timeScale:1,duration:1.5});});
+$('#go').onclick=()=>openOrder('remix','Tema: '+FLAVORS[cur].name);
+
+board({"colors": [["Naranja funda", "#ff5b14"], ["Surco", "#1c0d05"], ["Etiqueta", "#ffd6b0"], ["Crema", "#ffe9d6"]], "type": "Monoton en el sello, Archivo Black en las pistas.", "voice": "Dale play al antojo."});
+</script>
+</body>
+</html>

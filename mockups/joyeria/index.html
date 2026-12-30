@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#04241f">
+<title>Donatella Joyas | Donatella, identidad</title>
+<style>:root:root{--d:'DM Serif Display';--b:'Figtree Variable'}
+
+body{background:#04241f;color:#f6e7c1}
+.h{min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;gap:1.4rem;padding:4rem 5vw;background:radial-gradient(70% 55% at 50% 45%,#0d4a3e,#04241f)}
+.mark{font:400 clamp(1.8rem,4vw,3rem)/1 var(--d);display:grid;justify-items:center;gap:.4rem}
+.mark i{width:34px;aspect-ratio:1;border-radius:50%;border:7px solid #d8b35a}
+.stand{position:relative;width:min(80vw,46svh)}
+.stand img{width:100%;position:relative;filter:drop-shadow(0 34px 24px #000a)}
+.base{height:40px;margin:-22px 12% 0;border-radius:50%;background:linear-gradient(#f2d488,#8a6a22);box-shadow:0 18px 30px #000a}
+.h h1{font-size:clamp(2.6rem,7vw,6rem)}
+.cta{background:#d8b35a;color:#04241f}
+.case{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#d8b35a55}@media(max-width:760px){.case{grid-template-columns:1fr}}
+.case article{background:#04241f;padding:3rem 2rem;text-align:center;display:grid;gap:.8rem;justify-items:center}
+.case .velvet{width:100%;aspect-ratio:1;background:radial-gradient(#0d4a3e,#031a16);border:1px solid #d8b35a;display:grid;place-items:center}
+.case img{width:76%;transition:scale .6s}.case article:hover img{scale:1.08}
+.case h2{font-size:2rem;color:#d8b35a}
+.case button{background:none;border:1px solid #d8b35a;color:inherit;border-radius:99px;padding:.7rem 1.4rem;cursor:pointer;font:700 1rem var(--b)}
+</style>
+</head>
+<body data-set="marcas" style="--logo-bg:#04241f;--logo-ink:#f6e7c1">
+<main>
+
+<section class="h"><div class="mark" data-logo><i></i>Donatella</div><div class="stand"><img class="cut" src="/img/cut/oreo.webp" alt="Dona Oreo"><div class="base"></div></div><h1>Una joya que no llega a mañana</h1><button class="cta" data-order="remix">Reservar un estuche</button></section>
+<section class="case" id="c"></section>
+</main>
+<script type="module">
+import '@fontsource/dm-serif-display';
+import {$,$$,gsap,ScrollTrigger,FLAVORS,BRANCHES,DAY_NAMES,promos,branchLinks,mapsUrl,openOrder,reduced,cut,board} from '../kit.js';
+const F=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
+
+const N=['La Ónix','La Rubí','La Ámbar','La Cuarzo','La Perla','La Obsidiana'];
+$('#c').innerHTML=FLAVORS.map((f,i)=>`<article><div class="velvet">${cut(f)}</div><h2>${N[i]}</h2><p>${f.name}. ${f.line}</p><button>Apartar</button></article>`).join('');
+$$('.case button').forEach((b,i)=>b.onclick=()=>openOrder('remix','Apartar '+FLAVORS[i].name));
+if(!reduced){gsap.from('.stand img',{y:-60,autoAlpha:0,duration:1.8,ease:'power2.out'});gsap.to('.stand img',{y:-14,yoyo:true,repeat:-1,duration:2.6,ease:'sine.inOut',delay:1.8});
+ $$('.case article').forEach(a=>gsap.from(a.querySelector('img'),{autoAlpha:0,scale:.7,duration:1,scrollTrigger:{trigger:a,start:'top 75%'}}));}
+
+board({"colors": [["Esmeralda", "#04241f"], ["Terciopelo", "#0d4a3e"], ["Oro", "#d8b35a"], ["Marfil", "#f6e7c1"]], "type": "DM Serif Display para las piezas, Figtree para el detalle.", "voice": "Se admira poco, se muerde pronto."});
+</script>
+</body>
+</html>
